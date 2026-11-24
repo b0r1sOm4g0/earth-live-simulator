@@ -1,7 +1,7 @@
 // Spike da Fase 0: valida a pilha Three.js + 3d-tiles-renderer (+ GOES + Takram nas Tasks 8–9).
 import { PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, WebGLRenderer } from 'three'
 import GUI from 'lil-gui'
-import { createGlobe } from './globe'
+import { createGlobe, DEFAULT_START } from './globe'
 import { createDebugOverlay } from './debugOverlay'
 import { createGoesShell } from './goesShell'
 import { createAtmosphere } from './atmosphere'
@@ -30,10 +30,28 @@ const scene = new Scene()
 const goesScene = new Scene()
 const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1e9)
 
-const globe = createGlobe(renderer, camera, scene, apiKey)
+// Parâmetros de depuração pela URL (usados nas medições do spike):
+//   ?atm=0                 desliga a atmosfera (comparar fps e visual)
+//   ?lat=..&lon=..&alt=..  ponto inicial da câmera (graus, graus, metros)
+//   ?goes=off|full         esconde a camada GOES ou força o chão do GOES opaco
+//   ?time=<ISO 8601>       horário do sol na atmosfera (padrão: horário do frame GOES)
+const params = new URLSearchParams(location.search)
+const numParam = (name: string, fallback: number) => {
+  const v = Number(params.get(name))
+  return params.has(name) && Number.isFinite(v) ? v : fallback
+}
+const start = {
+  latDeg: numParam('lat', DEFAULT_START.latDeg),
+  lonDeg: numParam('lon', DEFAULT_START.lonDeg),
+  altitude: numParam('alt', DEFAULT_START.altitude),
+}
+const goesMode = params.get('goes') // null | 'off' | 'full'
+const sunTimeParam = params.has('time') ? new Date(params.get('time')!) : null
+const sunTimeOverride = sunTimeParam && !Number.isNaN(sunTimeParam.getTime()) ? sunTimeParam : null
 
-// A atmosfera pode ser desligada pela URL (?atm=0) para comparar fps e visual.
-const useAtmosphere = new URLSearchParams(location.search).get('atm') !== '0'
+const globe = createGlobe(renderer, camera, scene, apiKey, start)
+
+const useAtmosphere = params.get('atm') !== '0'
 const atmosphere = useAtmosphere ? await createAtmosphere(renderer, scene, camera, goesScene) : null
 const debug = createDebugOverlay()
 
@@ -72,11 +90,22 @@ let frames = 0
 let fps = 0
 let lastFpsTime = performance.now()
 
+// Leitura somente para os scripts de medição do spike (Playwright).
+Object.assign(window, {
+  __spike: {
+    altitude: () => globe.cameraAltitude(),
+    latLon: () => globe.cameraLatLonDeg(),
+    fps: () => fps,
+    goesReady: () => currentFrame !== null,
+    tilesLoadProgress: () => globe.tiles.loadProgress,
+  },
+})
+
 renderer.setAnimationLoop(() => {
   globe.update()
   if (atmosphere) {
     // Sol na posição do horário do frame GOES (ou agora, se for o fallback).
-    atmosphere.setDate(currentFrame?.time ?? new Date())
+    atmosphere.setDate(sunTimeOverride ?? currentFrame?.time ?? new Date())
     atmosphere.render()
   } else {
     renderer.autoClear = false
@@ -95,6 +124,11 @@ renderer.setAnimationLoop(() => {
 
   const alt = globe.cameraAltitude()
   goes.setAltitude(alt)
+  if (goesMode === 'off') goes.mesh.visible = false
+  if (goesMode === 'full' && goes.material.uniforms.goesMap!.value) {
+    goes.material.uniforms.groundOpacity!.value = 1
+    goes.mesh.visible = true
+  }
   const band = bandAt(alt)
   debug.set({
     altitude: formatAltitude(alt),

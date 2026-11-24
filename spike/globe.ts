@@ -4,10 +4,17 @@ import { TilesRenderer, GlobeControls } from '3d-tiles-renderer'
 import { GoogleCloudAuthPlugin, TilesFadePlugin } from '3d-tiles-renderer/plugins'
 import { MAX_ALTITUDE } from '../src/core/scaleBands'
 
-// Porto Alegre (Centro Histórico) — ponto inicial da câmera.
-const START = { latDeg: -30.03, lonDeg: -51.23, altitude: 35_786_000 }
+// Porto Alegre (Centro Histórico) — ponto inicial padrão da câmera.
+export const DEFAULT_START = { latDeg: -30.03, lonDeg: -51.23, altitude: 35_786_000 }
+export type GlobeStart = typeof DEFAULT_START
 
-export function createGlobe(renderer: WebGLRenderer, camera: PerspectiveCamera, scene: Scene, apiKey: string) {
+export function createGlobe(
+  renderer: WebGLRenderer,
+  camera: PerspectiveCamera,
+  scene: Scene,
+  apiKey: string,
+  start: GlobeStart = DEFAULT_START,
+) {
   const tiles = new TilesRenderer()
   tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: apiKey, autoRefreshToken: true }))
   tiles.registerPlugin(new TilesFadePlugin())
@@ -15,11 +22,12 @@ export function createGlobe(renderer: WebGLRenderer, camera: PerspectiveCamera, 
   tiles.setResolutionFromRenderer(camera, renderer)
   scene.add(tiles.group)
 
-  // Câmera começa em órbita GEO sobre Porto Alegre, olhando para o centro da Terra.
+  // Câmera começa sobre o ponto inicial (padrão: órbita GEO sobre Porto Alegre),
+  // olhando para o centro da Terra.
   tiles.ellipsoid.getCartographicToPosition(
-    START.latDeg * MathUtils.DEG2RAD,
-    START.lonDeg * MathUtils.DEG2RAD,
-    START.altitude,
+    start.latDeg * MathUtils.DEG2RAD,
+    start.lonDeg * MathUtils.DEG2RAD,
+    start.altitude,
     camera.position,
   )
   camera.up.set(0, 0, 1)
