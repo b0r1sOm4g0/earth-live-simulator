@@ -7,7 +7,15 @@ import { createGoesShell } from './goesShell'
 import { createAtmosphere } from './atmosphere'
 import { bandAt, gsdAt } from '../src/core/scaleBands'
 import { formatAltitude, formatGsd } from '../src/core/units'
-import { fetchLatestFrame, pickResolution, frameAgeMinutes, frameStatus, type GoesFrame } from '../src/data/goesFeed'
+import {
+  fetchLatestFrame,
+  pickResolution,
+  frameAgeMinutes,
+  frameStatus,
+  parseGoesTimestamp,
+  GOES_FD_BASE,
+  type GoesFrame,
+} from '../src/data/goesFeed'
 
 const apiKey = import.meta.env.VITE_GOOGLE_MAP_TILES_KEY as string | undefined
 if (!apiKey) {
@@ -35,6 +43,8 @@ const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight,
 //   ?lat=..&lon=..&alt=..  ponto inicial da câmera (graus, graus, metros)
 //   ?goes=off|full         esconde a camada GOES ou força o chão do GOES opaco
 //   ?time=<ISO 8601>       horário do sol na atmosfera (padrão: horário do frame GOES)
+//   ?goesFile=<arquivo>    frame GOES fixo do CDN (ex.: 20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg),
+//                          para conferir o alinhamento com a costa num frame diurno
 const params = new URLSearchParams(location.search)
 const numParam = (name: string, fallback: number) => {
   const v = Number(params.get(name))
@@ -48,6 +58,9 @@ const start = {
 const goesMode = params.get('goes') // null | 'off' | 'full'
 const sunTimeParam = params.has('time') ? new Date(params.get('time')!) : null
 const sunTimeOverride = sunTimeParam && !Number.isNaN(sunTimeParam.getTime()) ? sunTimeParam : null
+const goesFileParam = params.get('goesFile')
+const fixedGoesFile =
+  goesFileParam && /^\d{11}_GOES19-ABI-FD-GEOCOLOR-(1808x1808|5424x5424)\.jpg$/.test(goesFileParam) ? goesFileParam : null
 
 const globe = createGlobe(renderer, camera, scene, apiKey, start)
 
@@ -62,7 +75,9 @@ const resolution = pickResolution(renderer.capabilities.maxTextureSize)
 let currentFrame: GoesFrame | null = null
 
 async function refreshGoes() {
-  const frame = await fetchLatestFrame(resolution)
+  const frame: GoesFrame = fixedGoesFile
+    ? { url: `${GOES_FD_BASE}/${fixedGoesFile}`, time: parseGoesTimestamp(fixedGoesFile), isFallback: false }
+    : await fetchLatestFrame(resolution)
   if (currentFrame && frame.url === currentFrame.url) return
   const tex = await textureLoader.loadAsync(frame.url)
   tex.colorSpace = SRGBColorSpace
