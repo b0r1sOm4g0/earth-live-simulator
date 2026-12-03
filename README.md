@@ -13,12 +13,13 @@ continuous descent to drone altitude (~150 m) over Google Photorealistic 3D Tile
 
 ### From orbit to southern Brazil
 
-https://github.com/user-attachments/assets/0b51e5d8-df39-4b1f-b503-3566dc2c3803
+https://github.com/user-attachments/assets/9159c34d-1d9a-46e8-8886-d785003e6fc4
 
-A 15-second descent in the Phase 0 prototype: from 35,786 km to about 150 m
-above the terrain at **29.5603° S, 50.2516° W**. The view transitions from
-GOES-19 GeoColor imagery to Google Photorealistic 3D Tiles and tilts toward
-the valley on approach. [See the destination in Google Earth](https://earth.google.com/web/@-29.5603079,-50.25160048,150.48082895a,29525.98906708d,35y,29.81957799h,53.16633768t,-0r/data=CgRCAggBQgIIAA).
+A 27-second descent in the Phase 0 prototype: from 35,786 km to about 150 m
+above the terrain at **29.5603° S, 50.2516° W**. The destination stays centered
+as the view transitions from GOES-19 GeoColor imagery to Google Photorealistic 3D
+Tiles. The camera slows and tilts on the final approach.
+[See the destination in Google Earth](https://earth.google.com/web/@-29.5603079,-50.25160048,150.48082895a,29525.98906708d,35y,29.81957799h,53.16633768t,-0r/data=CgRCAggBQgIIAA).
 
 ### GOES-19 screenshots
 
