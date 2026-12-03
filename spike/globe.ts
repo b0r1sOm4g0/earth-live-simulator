@@ -16,7 +16,15 @@ export function createGlobe(
   start: GlobeStart = DEFAULT_START,
 ) {
   const tiles = new TilesRenderer()
-  tiles.registerPlugin(new GoogleCloudAuthPlugin({ apiToken: apiKey, autoRefreshToken: true }))
+  // logoUrl: o plugin devolve o logo em getAttributions() junto das fontes de dados
+  // (ver spike/attribution.ts). Arquivo oficial do pacote de atribuição do Google.
+  tiles.registerPlugin(
+    new GoogleCloudAuthPlugin({
+      apiToken: apiKey,
+      autoRefreshToken: true,
+      logoUrl: `${import.meta.env.BASE_URL}attribution/google-maps-logo.svg`,
+    }),
+  )
   tiles.registerPlugin(new TilesFadePlugin())
   tiles.setCamera(camera)
   tiles.setResolutionFromRenderer(camera, renderer)

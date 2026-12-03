@@ -3,6 +3,7 @@ import { PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, WebGLRenderer 
 import GUI from 'lil-gui'
 import { createGlobe, DEFAULT_START } from './globe'
 import { createDebugOverlay } from './debugOverlay'
+import { createAttribution } from './attribution'
 import { createGoesShell } from './goesShell'
 import { createAtmosphere } from './atmosphere'
 import { bandAt, gsdAt } from '../src/core/scaleBands'
@@ -67,6 +68,7 @@ const globe = createGlobe(renderer, camera, scene, apiKey, start)
 const useAtmosphere = params.get('atm') !== '0'
 const atmosphere = useAtmosphere ? await createAtmosphere(renderer, scene, camera, goesScene) : null
 const debug = createDebugOverlay()
+const attribution = createAttribution(globe.tiles)
 
 // Camada GOES: busca o frame mais recente e atualiza a cada 10 minutos.
 const goes = createGoesShell(goesScene)
@@ -144,6 +146,7 @@ renderer.setAnimationLoop(() => {
     goes.material.uniforms.groundOpacity!.value = 1
     goes.mesh.visible = true
   }
+  attribution.update(goes.mesh.visible)
   const band = bandAt(alt)
   debug.set({
     altitude: formatAltitude(alt),

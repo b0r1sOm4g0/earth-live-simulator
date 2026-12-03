@@ -12,10 +12,28 @@
         font: 12px/1.5 ui-monospace, monospace; color: #9f9; background: rgba(0,0,0,.6);
         white-space: pre; pointer-events: none;
       }
+      /* Atribuição obrigatória (Google Maps + fontes de dados; NOAA/NESDIS no GOES). */
+      #attribution {
+        position: fixed; right: 8px; bottom: 6px; max-width: min(720px, calc(100vw - 16px));
+        display: flex; flex-direction: column; align-items: flex-end; gap: 2px;
+        font: 11px/1.35 system-ui, sans-serif; color: #fff; text-align: right;
+        text-shadow: 0 0 3px #000, 0 0 2px #000; pointer-events: none;
+      }
+      #attribution .google { display: flex; align-items: flex-end; gap: 10px; }
+      /* Logo: 16–19 dp de altura; respiro de 10 dp nas laterais/topo e 5 dp embaixo. */
+      #attribution-logo { height: 18px; width: auto; padding: 10px 10px 5px; flex: none; }
+      #attribution-data { padding-bottom: 5px; }
     </style>
   </head>
   <body>
     <pre id="debug"></pre>
+    <div id="attribution">
+      <span id="attribution-goes" hidden></span>
+      <div class="google">
+        <img id="attribution-logo" alt="Google Maps" hidden />
+        <span id="attribution-data"></span>
+      </div>
+    </div>
     <script type="module" src="/spike/main.ts"></script>
   </body>
 </html>
