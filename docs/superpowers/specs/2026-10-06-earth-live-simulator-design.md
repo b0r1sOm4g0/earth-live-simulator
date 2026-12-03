@@ -369,8 +369,17 @@ do MVP.
   Pessoas, veículos, dispositivos, conversas, interiores e casos são simulados;
   transmissões reais não entram nas missões. Referência de tom: Watch Dogs,
   Orwell, Do Not Feed the Monkeys.
+- **Restrições (LGPD e termos de uso das fontes):** transmissões reais podem
+  mostrar pessoas e, portanto, contêm dados pessoais. O modo de exploração só
+  aponta para a fonte (ou incorpora, quando os termos permitem); não grava, não
+  armazena e não tenta identificar pessoas. As investigações são simuladas pelo
+  mesmo motivo: o conteúdo sintético é controlável (casos, suspeitos, pistas) e
+  não expõe ninguém.
 
-### 14.2 Sensores previstos (todos implementam `Sensor`, §6.4)
+### 14.2 Sensores simulados do modo de investigação (todos implementam `Sensor`, §6.4)
+Nenhum destes sensores é um dispositivo real: todos são gerados pelo jogo e só
+existem nos casos fictícios.
+
 - Câmeras de trânsito, de lojas e de condomínios (`optical`, às vezes `thermal`).
 - Celulares (`optical`, `audio`, localização).
 - Microfones ambientes (`audio`).
@@ -387,11 +396,12 @@ do MVP.
 6. **Expansão de zonas:** do Cone Sul para o resto do mundo.
 
 ### 14.4 Catálogo de transmissões públicas (a avaliar)
-Apify, APIs do RapidAPI, Shodan e outras fontes são candidatos para obter dados
-de catálogo. Nenhum está integrado. Antes de adotar um provedor, validar
+Apify, APIs do RapidAPI e outras fontes são candidatos para obter dados de
+catálogo. Nenhum está integrado. Antes de adotar um provedor, validar
 cobertura, atualização, custo, termos de uso e privacidade.
 
 O catálogo aceita apenas fontes intencionalmente públicas e de uso autorizado.
-Um dispositivo acessível pela internet não conta como transmissão pública.
+Um dispositivo acessível pela internet não conta como transmissão pública; por
+isso, buscadores de dispositivos expostos não servem como fonte do catálogo.
 Incorporar transmissões apenas quando os termos da fonte permitirem; caso
 contrário, usar um link para a fonte oficial quando permitido.
