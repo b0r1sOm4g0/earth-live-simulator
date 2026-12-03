@@ -1,13 +1,21 @@
 # Earth Live Simulator
 
-A browser simulator that starts you in geostationary orbit (~35,786 km), seeing Earth
-the way the **GOES-19** satellite sees it right now, and takes you down in one
-continuous descent to drone altitude (~150 m) over Google Photorealistic 3D Tiles.
+Earth Live Simulator is a browser project exploring what it would be like to turn
+a map of Earth into a **simulated intelligence center**. The long-term idea is to
+browse authorized public camera, microphone and radio streams on the map, and
+experiment with an investigation game where players piece together fictional clues.
 
-> **Status:** Phase 0 (technical spike) in progress. The code lives on the
-> `feat/fase0-fundacao-spike` branch until the spike decision is made. The design
-> spec and plans are in [`docs/superpowers/`](docs/superpowers/), currently written
-> in Portuguese.
+The Phase 0 prototype shows the first step: a continuous descent from
+geostationary orbit (~35,786 km) to about 150 m above the ground, transitioning
+from GOES-19 imagery to Google Photorealistic 3D Tiles. The feed catalog and
+investigation mode are not part of the prototype or the MVP.
+
+> [!NOTE]
+> **Status: Phase 0 (technical spike) in progress.** The code lives on the
+> [`feat/fase0-fundacao-spike`](https://github.com/b0r1sOm4g0/earth-live-simulator/tree/feat/fase0-fundacao-spike)
+> branch until the spike's pass/no-pass decision is made. `master` holds the docs.
+> The design spec and plans in [`docs/superpowers/`](docs/superpowers/) are written
+> in Portuguese. See the [roadmap](#roadmap) for what comes next.
 
 ## Simulator preview
 
@@ -37,24 +45,62 @@ Tiles. The camera slows and tilts on the final approach.
 The screenshots and GIF use the bundled GOES-19 GeoColor frame (NOAA/NESDIS)
 without Google Photorealistic 3D Tiles.
 
+## How it works
+
+- **Altitude drives everything.** A single altitude value decides layer opacity,
+  the simulated platform and sensor, camera tilt, and what the HUD shows. Nothing
+  depends on a map "zoom level".
+- **Surface:** Google Photorealistic 3D Tiles, streamed by `3d-tiles-renderer`
+  and navigated with its `GlobeControls` (zoom to cursor, grab to pan, damping).
+- **GOES-19 layer:** the latest Full Disk GeoColor frame (5424 × 5424 px, about
+  2 km per pixel) from the NOAA STAR CDN. A shader reprojects it onto a transparent
+  shell 12 km above the ground using the GOES-R fixed-grid projection, and an
+  approximate cloud mask (high brightness, low saturation) keeps the clouds. The
+  layer fades out in three acts: the GOES ground disappears between 5,000 and
+  500 km, the clouds thin out between 500 and 30 km, and below 30 km the layer is off.
+- **Atmosphere:** physically based sky, planet limb, and aerial perspective from
+  `@takram/three-atmosphere`, with the sun placed at the time of the GOES frame.
+- **Scale bands:** as you descend, the simulated platform changes. The HUD shows
+  the ground sample distance (GSD) of that simulated sensor (`altitude × IFOV`),
+  not the real resolution of the tiles.
+
+| Band | Altitude | Simulated platform | Sensor |
+| --- | --- | --- | --- |
+| GEO | 36,000 → 1,000 km | GOES-19 ABI | GeoColor |
+| LEO | 1,000 → 50 km | LEO satellite (Sentinel-2 class) | RGB |
+| HALE | 50 → 5 km | RQ-4 Global Hawk | RGB |
+| DRONE | 5 km → 200 m | DJI Matrice 4TD | RGB |
+| HOVER | below 200 m | DJI Matrice 4TD | RGB |
+
 ## Stack
 
 TypeScript + Vite, [three.js](https://threejs.org/),
 [3d-tiles-renderer](https://github.com/NASA-AMMOS/3DTilesRendererJS),
-[@takram/three-atmosphere](https://github.com/takram-design-engineering/three-geospatial)
-and Vitest.
+[@takram/three-atmosphere](https://github.com/takram-design-engineering/three-geospatial),
+[postprocessing](https://github.com/pmndrs/postprocessing) and Vitest.
+The MVP plan adds React + Zustand for the HUD and Playwright for visual tests.
 
 ## Getting started
 
-Requires Node.js 22.12+ or 24+.
+Requires Node.js 22.12+ or 24+ and a browser with WebGL 2.
 
 ```bash
+git clone https://github.com/b0r1sOm4g0/earth-live-simulator.git
+cd earth-live-simulator
+git switch feat/fase0-fundacao-spike   # the code lives here during Phase 0
 npm install
-cp .env.example .env.local   # then fill in the key (see below)
-npm run dev                  # open http://localhost:5173/spike.html
-npm test                     # unit tests
-npm run typecheck
+cp .env.example .env.local             # then fill in the key (see below)
+npm run dev                            # open http://localhost:5173/spike.html
 ```
+
+Checks:
+
+```bash
+npm test             # unit tests (Vitest)
+npm run typecheck    # TypeScript, no emit
+```
+
+`spike.html` is the Phase 0 prototype. `index.html` is a placeholder for the MVP app.
 
 ### Google Map Tiles API key
 
@@ -70,6 +116,154 @@ npm run typecheck
 the JavaScript that ships to the browser, so anyone who opens a published build can
 read the key. If you publish a build, use a separate key restricted to the published
 domain.
+
+### Spike debug options
+
+The spike page shows a telemetry overlay (fps, altitude, band, GSD, lat/lon, GOES
+frame age) and a small panel to tune the cloud mask. These URL parameters help with
+measurements and reproducible screenshots:
+
+| Parameter | Effect |
+| --- | --- |
+| `?atm=0` | Turns the atmosphere off, to compare fps and visuals. |
+| `?lat=…&lon=…&alt=…` | Camera start point (degrees, degrees, meters). |
+| `?goes=off` / `?goes=full` | Hides the GOES layer / forces the GOES ground fully opaque. |
+| `?time=<ISO 8601>` | Sun time for the atmosphere (default: the GOES frame time). |
+| `?goesFile=<file>` | Pins one frame from the NOAA CDN, e.g. `20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg`. |
+
+Example: `http://localhost:5173/spike.html?lat=-30.03&lon=-51.23&alt=150&atm=0`.
+
+Measurement scripts (for example, Playwright) can read the camera state through the
+read-only `window.__spike` object: `altitude()`, `latLon()`, `fps()`, `goesReady()`
+and `tilesLoadProgress()`.
+
+### Project layout
+
+On the `feat/fase0-fundacao-spike` branch:
+
+```text
+src/
+  core/            scale bands + GSD, opacity and tilt curves, pt-BR unit formatting
+  layers/          GOES-R fixed-grid projection (lat/lon ↔ scan angles)
+  data/            GOES Full Disk feed: latest frame, timestamps, fallback
+spike/             throwaway Phase 0 prototype (globe, GOES shell, atmosphere, overlay)
+tests/unit/        Vitest tests for the modules in src/
+public/fallback/   bundled GOES frame, used when the live feed is unavailable
+docs/superpowers/  design spec and implementation plans (Portuguese)
+docs/media/        README screenshots and clips
+```
+
+## Roadmap
+
+The full plan is in the
+[design spec](docs/superpowers/specs/2026-10-06-earth-live-simulator-design.md)
+(sections 11 and 14).
+
+### Phase 0: technical spike (current)
+
+The spike checks whether three.js + 3d-tiles-renderer + Takram can carry the whole
+descent before any MVP code is written.
+
+- [x] Pure, tested modules: scale bands and GSD, opacity and tilt curves, unit
+      formatting, GOES-R projection checked against the GOES-R Product User Guide,
+      GOES feed with fallback.
+- [x] Prototype: 3D Tiles globe, reprojected GOES shell with cloud mask, Takram
+      atmosphere, debug overlay and measurement hooks.
+- [ ] Measure the pass/no-pass criteria and publish the spike report:
+  - at least 45 fps on desktop during a full descent;
+  - the GOES coastline lines up with the 3D Tiles within a few km (checked at the
+    Río de la Plata, Lagoa dos Patos and Chiloé);
+  - the atmosphere works with the 3D Tiles from 36,000 km down to 150 m;
+  - no jitter or z-fighting at 150 m.
+
+If the spike passes, an implementation plan for the MVP follows on this stack. If
+it fails on the atmosphere or on precision with no reasonable fix, the project
+falls back to CesiumJS and the spec is revised.
+
+### MVP
+
+1. **Altitude, camera and surface:** continuous logarithmic zoom, zoom to cursor,
+   grab to pan, automatic tilt (straight down above 50 km, 35° at 150 m), a safe
+   minimum height over the terrain, and a Home button back to geostationary orbit.
+2. **GOES layer:** live feed refreshed every 10 minutes with a crossfade, cloud mask,
+   the three opacity acts, and a warning when the frame is more than 1 hour old.
+3. **Atmosphere and sensor lens:** a post-processing look per band (satellite grain
+   at GEO, clean at LEO/HALE, drone camera vignette and noise near the ground).
+4. **HUD:** logarithmic altimeter, telemetry (altitude, GSD, platform, sensor,
+   lat/lon, heading, tilt), GOES frame timestamp, responsive layout.
+5. **First drone zone:** Porto Alegre's historic center and Guaíba waterfront, with
+   a fictional drone base, patrol routes, low-poly vehicles, and a
+   "no drone coverage" message with the nearest base when you descend outside a zone.
+
+Visual regression tests will capture the descent at fixed altitudes
+(36,000 / 5,000 / 500 / 30 / 1 / 0.15 km) with a pinned GOES frame.
+
+### After the MVP
+
+- **Live exploration (to evaluate):** a curated map of links to public camera,
+  microphone and radio streams that providers intentionally publish. Embed a
+  stream only if its terms allow it. Apify, APIs listed on RapidAPI, Shodan and
+  other providers are candidates to evaluate for catalog data, not integrations
+  that exist today. An exposed device is not an authorized public feed.
+- **Investigation game (concept):** prototype a fictional case set in real
+  geography. Players switch between simulated feeds and cross-check what they
+  see and hear to solve it. Real public feeds are separate from missions.
+- Thermal sensor mode, VR through WebXR, volumetric clouds, real day and night at
+  low altitude, and more zones.
+
+## Contributing
+
+Contributions are welcome. The project is early and the design can still change, so
+please [open an issue](https://github.com/b0r1sOm4g0/earth-live-simulator/issues)
+before starting anything bigger than a small fix. Issues are also the place for
+questions and ideas.
+
+### Where you can help now
+
+- **Run the spike on your hardware.** Phase 0 needs fps numbers from different GPUs
+  and browsers. Open an issue with your GPU (from `chrome://gpu` or
+  `about:support`), browser, OS, window resolution, and the lowest fps you saw during
+  a full descent, with and without `?atm=0`.
+- **Check GOES alignment.** Pin a daytime frame with `?goesFile=`, compare the GOES
+  coastline with the 3D Tiles, and report the offset in km and where you measured it.
+- **Tune the cloud mask.** Use the GOES panel to find brightness and saturation
+  thresholds that keep clouds and drop snow, sand and other bright ground.
+- **Translate the docs.** English versions of the spec and plans in
+  `docs/superpowers/` are welcome.
+- **Add tests.** Edge cases for the pure modules in `src/` (unit boundaries,
+  altitudes out of range, points off the GOES disk).
+
+### Workflow
+
+1. Fork the repository and create a branch:
+   - code changes: from `feat/fase0-fundacao-spike` (until it is merged into `master`);
+   - documentation only: from `master`.
+2. Keep each pull request small and about one thing.
+3. Run `npm test` and `npm run typecheck` before you push.
+4. Open the pull request against the branch you started from. Say what changed and
+   how you tested it. For visual changes, attach a screenshot or a short clip.
+
+### Conventions
+
+- Small, single-purpose TypeScript files with comments.
+- Math and data modules in `src/` don't import three.js and are covered by Vitest
+  tests. Rendering code depends on them, not the other way around.
+- `spike/` is throwaway prototype code. Don't build new features on top of it.
+- Identifiers are in English. Code comments and on-screen text are currently in
+  Brazilian Portuguese; follow the language of the file you're editing.
+- Commit messages are in English and use
+  [Conventional Commits](https://www.conventionalcommits.org/) prefixes:
+  `feat:`, `fix:`, `docs:`, `test:`, `chore:`, `spike:`.
+- Never commit `.env.local` or API keys, and don't paste keys in issues or
+  screenshots. Don't commit cached Google 3D Tiles data.
+
+### Reporting bugs
+
+Include your browser and version, OS, GPU, the full URL (with parameters), errors
+from the browser console, and a screenshot if the problem is visual.
+
+By contributing, you agree that your contributions are licensed under the
+[GNU AGPL-3.0](LICENSE), the same license as the project.
 
 ## Third-party data and licenses
 
