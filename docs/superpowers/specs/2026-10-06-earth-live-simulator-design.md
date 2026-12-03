@@ -238,9 +238,8 @@ O HUD só lê; ações do HUD (botões) chamam comandos da engine pelo store.
 ## 8. Dados
 
 ### 8.1 Feed GOES (`data/goesFeed.ts`)
-- Origem: `https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/`
-  (mesma lógica do `pachamama-live/goes_stream.sh`): lista o diretório, pega o
-  arquivo `*_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg` mais recente.
+- Origem: `https://cdn.star.nesdis.noaa.gov/GOES19/ABI/FD/GEOCOLOR/`: lista o
+  diretório e pega o arquivo `*_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg` mais recente.
 - O timestamp é extraído do nome do arquivo (formato `YYYYDDDHHMM`).
 - Polling a cada 10 min; troca de textura com crossfade curto.
 - **CORS:** o CDN responde `access-control-allow-origin: *` (verificado em
