@@ -52,7 +52,7 @@ para desenvolvimento com IA; não roda no navegador).
 ## 3. Fora do escopo do MVP
 
 - Modo térmico (só a estrutura da `SensorLens` fica pronta para recebê-lo).
-- Missões / modos de jogo.
+- Central de inteligência, catálogo de transmissões externas e missões.
 - Pessoas como entidades sintéticas.
 - Nuvens volumétricas 3D (Takram `clouds`).
 - Dia/noite real nas altitudes baixas (a superfície fica sempre com luz de dia;
@@ -355,16 +355,20 @@ earth-live-simulator/
 
 ## 14. Visão de longo prazo (fora do MVP)
 
-O destino do jogo é uma **central de inteligência simulada**: o jogador desce da
-órbita até a cidade e escolhe dispositivos no mapa para "ver" e "ouvir".
+A visão é uma **central de inteligência simulada** sobre o mapa: explorar
+transmissões públicas em um modo e testar um jogo de investigação em outro.
+A descida da órbita até a cidade é o primeiro passo; os dois modos ficam fora
+do MVP.
 
-### 14.1 Princípio de produto: terreno real, pessoas fictícias
-- **Reais:** imagem de satélite (GOES, mosaico), mapa, relevo, prédios 3D.
-- **Fictícios, gerados pelo jogo:** câmeras, microfones, celulares, roteadores,
-  pessoas, veículos, conversas, interiores e casos.
-- Motivos: LGPD e termos de uso das fontes; o conteúdo sintético é controlável
-  (permite escrever casos, suspeitos e pistas); não existe fonte confiável de
-  "feeds do mundo". Referência de tom: Watch Dogs, Orwell, Do Not Feed the Monkeys.
+### 14.1 Princípio de produto: terreno real, investigações fictícias
+- **Base comum:** imagem de satélite (GOES, mosaico), mapa, relevo e prédios 3D reais.
+- **Modo de exploração:** links para transmissões de câmeras, microfones e rádios
+  disponibilizadas intencionalmente ao público pelo responsável pela fonte.
+- **Modo de investigação:** o jogador recebe um caso fictício, alterna entre
+  sensores no mapa e cruza pistas de imagem e áudio para descobrir o que ocorreu.
+  Pessoas, veículos, dispositivos, conversas, interiores e casos são simulados;
+  transmissões reais não entram nas missões. Referência de tom: Watch Dogs,
+  Orwell, Do Not Feed the Monkeys.
 
 ### 14.2 Sensores previstos (todos implementam `Sensor`, §6.4)
 - Câmeras de trânsito, de lojas e de condomínios (`optical`, às vezes `thermal`).
@@ -381,3 +385,13 @@ O destino do jogo é uma **central de inteligência simulada**: o jogador desce 
 4. **Áudio sintético:** conversas e ambiência geradas ou roteirizadas.
 5. **Casos/missões:** investigações com pistas distribuídas entre os sensores.
 6. **Expansão de zonas:** do Cone Sul para o resto do mundo.
+
+### 14.4 Catálogo de transmissões públicas (a avaliar)
+Apify, APIs do RapidAPI, Shodan e outras fontes são candidatos para obter dados
+de catálogo. Nenhum está integrado. Antes de adotar um provedor, validar
+cobertura, atualização, custo, termos de uso e privacidade.
+
+O catálogo aceita apenas fontes intencionalmente públicas e de uso autorizado.
+Um dispositivo acessível pela internet não conta como transmissão pública.
+Incorporar transmissões apenas quando os termos da fonte permitirem; caso
+contrário, usar um link para a fonte oficial quando permitido.
