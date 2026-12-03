@@ -9,6 +9,22 @@ continuous descent to drone altitude (~150 m) over Google Photorealistic 3D Tile
 > spec and plans are in [`docs/superpowers/`](docs/superpowers/), currently written
 > in Portuguese.
 
+## Simulator preview
+
+| Earth from 12,500 km | Caribbean from 3,000 km |
+| --- | --- |
+| ![Earth's full disk with the Americas visible, rendered in the simulator](docs/media/goes-orbit.webp) | ![Close-up of the Caribbean, Central America, and northern South America](docs/media/goes-caribbean.webp) |
+
+<details>
+<summary>Watch the orbital zoom (4-second GIF)</summary>
+
+![The camera zooms from a full view of Earth toward the Caribbean](docs/media/goes-zoom.gif)
+
+</details>
+
+Captured in the Phase 0 prototype using the bundled GOES-19 GeoColor frame
+(NOAA/NESDIS). The preview does not include Google Photorealistic 3D Tiles.
+
 ## Stack
 
 TypeScript + Vite, [three.js](https://threejs.org/),
