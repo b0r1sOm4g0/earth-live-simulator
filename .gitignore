@@ -1,0 +1,9 @@
+node_modules
+dist
+*.log
+.superpowers
+
+# Local secrets (API keys). Only the empty template is versioned.
+.env
+.env.*
+!.env.example
