@@ -11,6 +11,7 @@ export const TILT_RAMP = { from: 50_000, to: 150, maxDeg: 35 } as const
  * transição suave (smoothstep) em log(altitude).
  */
 export function logRamp(altitude: number, from: number, to: number): number {
+  if (altitude === Infinity) return 0
   if (!Number.isFinite(altitude) || altitude <= 0) return 1
   const t = (Math.log(from) - Math.log(altitude)) / (Math.log(from) - Math.log(to))
   const c = Math.min(1, Math.max(0, t))

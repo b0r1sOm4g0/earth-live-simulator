@@ -17,8 +17,10 @@ describe('bandAt', () => {
   })
   it('satura fora do intervalo', () => {
     expect(bandAt(MAX_ALTITUDE * 2).id).toBe('GEO')
+    expect(bandAt(Infinity).id).toBe('GEO')
     expect(bandAt(0).id).toBe('HOVER')
     expect(bandAt(-50).id).toBe('HOVER')
+    expect(bandAt(-Infinity).id).toBe('HOVER')
     expect(bandAt(Number.NaN).id).toBe('HOVER')
   })
   it('as faixas cobrem tudo, sem buracos', () => {
@@ -40,8 +42,11 @@ describe('gsdAt', () => {
     expect(gsdAt(49_999)).toBeCloseTo(3.0, 1)
   })
   it('nunca devolve NaN ou negativo', () => {
+    expect(gsdAt(0)).toBe(0)
     expect(gsdAt(-10)).toBe(0)
+    expect(gsdAt(-Infinity)).toBe(0)
     expect(gsdAt(Number.NaN)).toBe(0)
     expect(gsdAt(MAX_ALTITUDE * 3)).toBeCloseTo(1_008, 0)
+    expect(gsdAt(Infinity)).toBeCloseTo(1_008, 0)
   })
 })

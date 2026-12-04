@@ -25,6 +25,15 @@ describe('parseGoesTimestamp', () => {
   it('dia 1 é 1º de janeiro', () => {
     expect(parseGoesTimestamp('20260010000_x.jpg')?.toISOString()).toBe('2026-01-01T00:00:00.000Z')
   })
+  it('trata anos bissextos e limites de dia/hora', () => {
+    expect(parseGoesTimestamp('20243662359_x.jpg')?.toISOString()).toBe('2024-12-31T23:59:00.000Z')
+    expect(parseGoesTimestamp('20003660000_x.jpg')?.toISOString()).toBe('2000-12-31T00:00:00.000Z')
+    expect(parseGoesTimestamp('20263660000_x.jpg')).toBeNull()
+    expect(parseGoesTimestamp('19003660000_x.jpg')).toBeNull()
+    expect(parseGoesTimestamp('20260000000_x.jpg')).toBeNull()
+    expect(parseGoesTimestamp('20260012400_x.jpg')).toBeNull()
+    expect(parseGoesTimestamp('20260010060_x.jpg')).toBeNull()
+  })
   it('nome inválido devolve null', () => {
     expect(parseGoesTimestamp('latest.jpg')).toBeNull()
     expect(parseGoesTimestamp('20269990000_x.jpg')).toBeNull()
@@ -35,6 +44,14 @@ describe('latestFrameFile', () => {
   it('pega o mais recente da resolução pedida', () => {
     expect(latestFrameFile(LISTING, 5424)).toBe('20262790350_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg')
     expect(latestFrameFile(LISTING, 1808)).toBe('20262790340_GOES19-ABI-FD-GEOCOLOR-1808x1808.jpg')
+  })
+  it('ignora ordem da listagem e outros satélites', () => {
+    const unsorted = `
+      <a href="20262790400_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg">x</a>
+      <a href="20262790350_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg">x</a>
+      <a href="20262790410_GOES18-ABI-FD-GEOCOLOR-5424x5424.jpg">x</a>
+    `
+    expect(latestFrameFile(unsorted, 5424)).toBe('20262790400_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg')
   })
   it('null se a resolução não existe ou a listagem está vazia', () => {
     expect(latestFrameFile('<html></html>', 5424)).toBeNull()
@@ -47,8 +64,10 @@ describe('pickResolution', () => {
     expect(pickResolution(16384)).toBe(5424)
     expect(pickResolution(8192)).toBe(5424)
   })
-  it('1808 em GPUs menores', () => {
+  it('1808 em GPUs menores ou valores inválidos', () => {
     expect(pickResolution(4096)).toBe(1808)
+    expect(pickResolution(0)).toBe(1808)
+    expect(pickResolution(Number.NaN)).toBe(1808)
   })
 })
 
@@ -56,6 +75,7 @@ describe('idade e status do frame', () => {
   const frame = new Date('2026-10-06T03:40:00Z')
   it('idade em minutos', () => {
     expect(frameAgeMinutes(frame, new Date('2026-10-06T03:47:00Z'))).toBe(7)
+    expect(frameAgeMinutes(frame, new Date('2026-10-06T03:40:59Z'))).toBe(0)
   })
   it('frame "no futuro" (relógio atrasado) tem idade 0', () => {
     expect(frameAgeMinutes(frame, new Date('2026-10-06T03:30:00Z'))).toBe(0)
@@ -64,8 +84,11 @@ describe('idade e status do frame', () => {
     expect(frameStatus(frame, new Date('2026-10-06T04:40:00Z'))).toBe('fresh')
     expect(frameStatus(frame, new Date('2026-10-06T04:41:00Z'))).toBe('stale')
   })
-  it('sem horário conhecido é stale', () => {
+  it('sem horário conhecido ou Date inválido é stale', () => {
     expect(frameStatus(null, new Date())).toBe('stale')
+    expect(frameStatus(new Date(Number.NaN), new Date())).toBe('stale')
+    expect(frameStatus(frame, new Date(Number.NaN))).toBe('stale')
+    expect(frameAgeMinutes(new Date(Number.NaN), new Date())).toBe(0)
   })
 })
 

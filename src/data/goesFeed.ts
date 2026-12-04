@@ -40,11 +40,13 @@ export function pickResolution(maxTextureSize: number): GoesResolution {
 
 /** Idade do frame em minutos inteiros; nunca negativa. */
 export function frameAgeMinutes(frameTime: Date, now: Date): number {
-  return Math.max(0, Math.floor((now.getTime() - frameTime.getTime()) / 60_000))
+  const diffMs = now.getTime() - frameTime.getTime()
+  if (!Number.isFinite(diffMs)) return 0
+  return Math.max(0, Math.floor(diffMs / 60_000))
 }
 
 export function frameStatus(frameTime: Date | null, now: Date): FrameStatus {
-  if (!frameTime) return 'stale'
+  if (!frameTime || !Number.isFinite(frameTime.getTime()) || !Number.isFinite(now.getTime())) return 'stale'
   return frameAgeMinutes(frameTime, now) > STALE_AFTER_MINUTES ? 'stale' : 'fresh'
 }
 

@@ -21,8 +21,27 @@ describe('latLonToScan (fixed grid GOES-R)', () => {
     expect(latLonToScan(0, 105)).toBeNull()
     expect(latLonToScan(10, 120)).toBeNull()
   })
-  it('polo norte não é visível (além do limbo)', () => {
+  it('polos e além do limbo não são visíveis', () => {
+    expect(latLonToScan(90, -75)).toBeNull()
+    expect(latLonToScan(-90, -75)).toBeNull()
     expect(latLonToScan(89, -75)).toBeNull()
+    expect(latLonToScan(-89, -75)).toBeNull()
+    expect(latLonToScan(0, -75 + 82)).toBeNull()
+    expect(latLonToScan(0, -75 - 82)).toBeNull()
+  })
+  it('longitude equivalente módulo 360° projeta no mesmo ponto', () => {
+    const a = latLonToScan(0, -75)!
+    const b = latLonToScan(0, 285)!
+    expect(b.x).toBeCloseTo(a.x, 9)
+    expect(b.y).toBeCloseTo(a.y, 9)
+  })
+  it('coordenadas inválidas devolvem null', () => {
+    expect(latLonToScan(Number.NaN, -75)).toBeNull()
+    expect(latLonToScan(0, Number.NaN)).toBeNull()
+    expect(latLonToScan(Infinity, -75)).toBeNull()
+    expect(latLonToScan(0, -Infinity)).toBeNull()
+    expect(latLonToScan(95, -75)).toBeNull()
+    expect(latLonToScan(-95, -75)).toBeNull()
   })
 })
 

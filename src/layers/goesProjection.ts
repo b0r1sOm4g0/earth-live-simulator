@@ -36,6 +36,7 @@ const DEG = Math.PI / 180
 
 /** lat/lon (graus) → ângulos de varredura; null se o satélite não enxerga o ponto. */
 export function latLonToScan(latDeg: number, lonDeg: number, sat: GeoSatellite = GOES_EAST): ScanAngles | null {
+  if (!Number.isFinite(latDeg) || !Number.isFinite(lonDeg) || Math.abs(latDeg) > 90) return null
   const { rEq, rPol } = sat
   const H = sat.perspectiveHeight + rEq
   const e2 = (rEq * rEq - rPol * rPol) / (rEq * rEq)

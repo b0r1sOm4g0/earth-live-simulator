@@ -9,11 +9,13 @@ describe('logRamp', () => {
   })
   it('satura fora do intervalo', () => {
     expect(logRamp(5_000, 1_000, 10)).toBe(0)
+    expect(logRamp(Infinity, 1_000, 10)).toBe(0)
     expect(logRamp(1, 1_000, 10)).toBe(1)
   })
   it('altitude inválida conta como "chegou ao chão"', () => {
     expect(logRamp(0, 1_000, 10)).toBe(1)
     expect(logRamp(-3, 1_000, 10)).toBe(1)
+    expect(logRamp(-Infinity, 1_000, 10)).toBe(1)
     expect(logRamp(Number.NaN, 1_000, 10)).toBe(1)
   })
   it('é monotônica (descer nunca diminui o valor)', () => {

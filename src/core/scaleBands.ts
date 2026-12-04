@@ -28,16 +28,19 @@ export const SCALE_BANDS: readonly ScaleBand[] = [
   { id: 'HOVER', minAltitude: -Infinity, maxAltitude: 200, platform: 'DJI Matrice 4TD', sensor: 'RGB', ifovRad: 216e-6 },
 ]
 
+const HIGHEST_BAND = SCALE_BANDS[0]!
 const LOWEST_BAND = SCALE_BANDS[SCALE_BANDS.length - 1]!
 
 /** Faixa ativa para uma altitude (metros). Valores inválidos caem na faixa mais baixa. */
 export function bandAt(altitude: number): ScaleBand {
-  if (!Number.isFinite(altitude) && altitude !== Infinity) return LOWEST_BAND
+  if (altitude === Infinity) return HIGHEST_BAND
+  if (!Number.isFinite(altitude)) return LOWEST_BAND
   return SCALE_BANDS.find((b) => altitude >= b.minAltitude && altitude < b.maxAltitude) ?? LOWEST_BAND
 }
 
 /** GSD simulado (metros por pixel) do sensor da faixa ativa. */
 export function gsdAt(altitude: number): number {
+  if (altitude === Infinity) return MAX_ALTITUDE * HIGHEST_BAND.ifovRad
   if (!Number.isFinite(altitude) || altitude <= 0) return 0
   const clamped = Math.min(altitude, MAX_ALTITUDE)
   return clamped * bandAt(clamped).ifovRad
