@@ -1,0 +1,68 @@
+name: FPS report (Phase 0)
+description: Run the spike on your hardware and report the lowest fps during a full descent.
+title: "fps: <GPU> / <browser> / <OS>"
+labels: ["fps report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Phase 0 needs at least 45 fps on desktop during a full descent (35,786 km → 150 m). Reports from different GPUs and browsers decide whether the stack stays.
+
+        Setup is in the README (branch `feat/fase0-fundacao-spike`). Running it needs your own Map Tiles API key in a Google Cloud project with billing enabled; restrict the key and set a budget alert.
+
+        **Never paste API keys, `.env.local` contents or screenshots of the Google Cloud console.**
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: From `chrome://gpu` (Chrome/Edge) or `about:support` (Firefox).
+      placeholder: NVIDIA GeForce RTX 3060 Laptop
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 150.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: Ubuntu 24.04 / Windows 11 / macOS 26
+    validations:
+      required: true
+  - type: input
+    id: resolution
+    attributes:
+      label: Window resolution and device pixel ratio
+      description: "Run `innerWidth + 'x' + innerHeight + ' @' + devicePixelRatio` in the console."
+      placeholder: 1920x1080 @1
+    validations:
+      required: true
+  - type: input
+    id: fps-atm
+    attributes:
+      label: Lowest fps during a full descent (atmosphere on)
+      description: Read from the `fps` line of the telemetry overlay. Note the altitude where it was lowest, if you can.
+      placeholder: 38 (around 20 km)
+    validations:
+      required: true
+  - type: input
+    id: fps-noatm
+    attributes:
+      label: Lowest fps with `?atm=0`
+      placeholder: 55
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Full URL used (with parameters)
+      placeholder: http://localhost:5173/spike.html?lat=-29.56&lon=-50.25
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Stutter, jitter near the ground, console errors, battery vs. plugged in, anything unusual.
