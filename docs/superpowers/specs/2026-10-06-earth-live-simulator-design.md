@@ -268,7 +268,7 @@ O HUD só lê; ações do HUD (botões) chamam comandos da engine pelo store.
 
 | Falha | Comportamento |
 |---|---|
-| NOAA fora do ar / listagem falha | Usa o último frame em cache; senão `public/fallback/goes-ssa.jpg`. Selo do HUD fica âmbar com a idade do frame. |
+| NOAA fora do ar / listagem falha | Usa o último frame em cache; senão `public/fallback/goes-fd-1808.jpg`. Selo do HUD fica âmbar com a idade do frame. |
 | Key do Google ausente/inválida/cota | Banner explicativo + fallback XYZ sobre o elipsoide. |
 | Sem WebGL2 | Tela de aviso; o app não inicia. |
 | Raycast de solo falha | Usa a altitude sobre o elipsoide; mantém o piso mínimo. |
@@ -333,7 +333,7 @@ earth-live-simulator/
     sensors/     Sensor.ts
     hud/         Hud.tsx, Altimeter.tsx, Telemetry.tsx, CoverageBanner.tsx
     state/       store.ts
-  public/fallback/goes-ssa.jpg
+  public/fallback/goes-fd-1808.jpg
   tests/         unit/, visual/
   docs/superpowers/specs/
   .env.local     (não versionado)
