@@ -1,5 +1,5 @@
 // Spike da Fase 0: valida a pilha Three.js + 3d-tiles-renderer (+ GOES + Takram nas Tasks 8–9).
-import { PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, WebGLRenderer } from 'three'
+import { PerspectiveCamera, Scene, SRGBColorSpace, TextureLoader, WebGLRenderer, type Texture } from 'three'
 import GUI from 'lil-gui'
 import { createGlobe, DEFAULT_START } from './globe'
 import { createDebugOverlay } from './debugOverlay'
@@ -14,6 +14,7 @@ import {
   frameAgeMinutes,
   frameStatus,
   parseGoesTimestamp,
+  FALLBACK_FRAME_URL,
   GOES_FD_BASE,
   type GoesFrame,
 } from '../src/data/goesFeed'
@@ -79,16 +80,31 @@ const goes = createGoesShell(goesScene)
 const textureLoader = new TextureLoader().setCrossOrigin('anonymous')
 const resolution = pickResolution(renderer.capabilities.maxTextureSize)
 let currentFrame: GoesFrame | null = null
+let currentTexture: Texture | null = null
 
 async function refreshGoes() {
-  const frame: GoesFrame = fixedGoesFile
+  let frame: GoesFrame = fixedGoesFile
     ? { url: `${GOES_FD_BASE}/${fixedGoesFile}`, time: parseGoesTimestamp(fixedGoesFile), isFallback: false }
     : await fetchLatestFrame(resolution)
   if (currentFrame && frame.url === currentFrame.url) return
-  const tex = await textureLoader.loadAsync(frame.url)
+
+  let tex: Texture
+  try {
+    tex = await textureLoader.loadAsync(frame.url)
+  } catch {
+    if (frame.isFallback || currentFrame) return
+    frame = { url: FALLBACK_FRAME_URL, time: null, isFallback: true }
+    try {
+      tex = await textureLoader.loadAsync(frame.url)
+    } catch {
+      return
+    }
+  }
   tex.colorSpace = SRGBColorSpace
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy()
   goes.setTexture(tex)
+  currentTexture?.dispose()
+  currentTexture = tex
   currentFrame = frame
 }
 void refreshGoes()
@@ -160,9 +176,9 @@ renderer.setAnimationLoop(() => {
     gsd: formatGsd(gsdAt(alt)),
     fps: fps.toFixed(0),
     goes: currentFrame
-      ? currentFrame.isFallback
+      ? currentFrame.isFallback || !currentFrame.time
         ? 'FALLBACK (horário desconhecido)'
-        : `${currentFrame.time!.toISOString().slice(11, 16)} UTC · há ${frameAgeMinutes(currentFrame.time!, new Date())} min · ${frameStatus(currentFrame.time, new Date())} · ${resolution}px`
+        : `${currentFrame.time.toISOString().slice(11, 16)} UTC · há ${frameAgeMinutes(currentFrame.time, new Date())} min · ${frameStatus(currentFrame.time, new Date())} · ${resolution}px`
       : 'carregando…',
   })
 })
