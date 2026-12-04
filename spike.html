@@ -23,6 +23,16 @@
       /* Logo: 16–19 dp de altura; respiro de 10 dp nas laterais/topo e 5 dp embaixo. */
       #attribution-logo { height: 18px; width: auto; padding: 10px 10px 5px; flex: none; }
       #attribution-data { padding-bottom: 5px; }
+      /* ?rec=9x16: gravação vertical. Esconde os painéis de depuração e leva a
+         atribuição para dentro da área segura de Reels/TikTok/Shorts (fora do topo,
+         da base com @/legenda e da coluna de botões à direita). */
+      body.rec-9x16 #debug, body.rec-9x16 .lil-gui { display: none; }
+      body.rec-9x16 #attribution {
+        left: 9%; right: auto; bottom: 23%; max-width: 70%;
+        align-items: flex-start; text-align: left;
+      }
+      body.rec-9x16 #attribution .google { flex-direction: column; align-items: flex-start; gap: 0; }
+      body.rec-9x16 #attribution-logo { padding: 10px 10px 5px 0; }
     </style>
   </head>
   <body>
