@@ -46,7 +46,11 @@ const camera = new PerspectiveCamera(60, window.innerWidth / window.innerHeight,
 //   ?time=<ISO 8601>       horário do sol na atmosfera (padrão: horário do frame GOES)
 //   ?goesFile=<arquivo>    frame GOES fixo do CDN (ex.: 20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg),
 //                          para conferir o alinhamento com a costa num frame diurno
+//   ?rec=9x16              gravação vertical: esconde os painéis e leva a atribuição
+//                          para a área segura de Reels/TikTok/Shorts
 const params = new URLSearchParams(location.search)
+// ?rec=9x16: modo de gravação vertical (CSS em spike.html).
+if (params.get('rec') === '9x16') document.body.classList.add('rec-9x16')
 const numParam = (name: string, fallback: number) => {
   const v = Number(params.get(name))
   return params.has(name) && Number.isFinite(v) ? v : fallback

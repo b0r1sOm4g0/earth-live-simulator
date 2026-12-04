@@ -128,6 +128,7 @@ measurements and reproducible screenshots:
 | `?goes=off` / `?goes=full` | Hides the GOES layer / forces the GOES ground fully opaque. |
 | `?time=<ISO 8601>` | Sun time for the atmosphere (default: the GOES frame time). |
 | `?goesFile=<file>` | Pins one frame from the NOAA CDN, e.g. `20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg`. |
+| `?rec=9x16` | Vertical recording mode: hides the telemetry overlay and the GOES panel, and moves the attribution inside the Reels/TikTok/Shorts safe area. Use with a 432×768 viewport at device scale 2.5 (1080×1920 px). |
 
 Example: `http://localhost:5173/spike.html?lat=-30.03&lon=-51.23&alt=150&atm=0`.
 
