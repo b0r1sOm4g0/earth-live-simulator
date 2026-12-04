@@ -8,7 +8,7 @@
 | 1. Desempenho na descida | ≥ 45 fps | Janela nativa (rodadas 2–6): **48,0–55,9 fps** mín. (média 57,9–59,2) com atmosfera / **45,8–58,0 fps** mín. (média 57,5–59,7) sem atmosfera. Primeira rodada a frio (`atm-1`): 33,6 fps mín. (média 55,1). Rodadas 7–9 em viewport emulado Playwright (`1920×992`, DPR 1): 17,3–18,0 fps mín. com atmosfera / 20,0–31,5 fps mín. sem atmosfera (ver análise abaixo). | **PASSA (em janela nativa aquecida; confirmar em outras GPUs)** |
 | 2. Alinhamento GOES × costa | poucos km | Frame diurno `20263341500` (5424×5424) a 300 km (`goes=full` vs `goes=off`): **Rio da Prata:** 6,3 km (`dx=0, dy=−18 px`); **Lagoa dos Patos:** 5,9 km (`dx=−8, dy=−14 px`); **Chiloé:** 3,7 km (`dx=−10, dy=−2 px`, conferido visualmente por haver nuvens). Sem duplicação de costa (~1–2 pixels GOES). | **PASSA** |
 | 3. Atmosfera de 36.000 km a 150 m | funciona com 3D Tiles | Funciona de 36.000 km a 150 m com **depth buffer padrão** (sem `logarithmicDepthBuffer`, que fazia o `AerialPerspectiveEffect` pintar o céu sobre os tiles) e com a casca GOES renderizada em **cena de sobreposição separada** após o tone mapping AGX. Artefatos visuais em prédios (150–400 m) e trocas de LOD (~60 km) tiveram causa raiz isolada em `reconstructNormal: true` + `sunLight: true` (ver abaixo). | **PASSA (com ajuste de configuração para o Plano 2)** |
-| 4. Sem jitter a 150 m | sem tremedeira | Capturas estáticas a 149 m e 400 m sobre o Centro Histórico de Porto Alegre sem z-fighting aparente (`GlobeControls` ajusta `near`/`far` dinamicamente). **Falta o teste humano em movimento** (girar lentamente a câmera por 10 s a ~150 m). | **PENDENTE (verificação visual humana)** |
+| 4. Sem jitter a 150 m | sem tremedeira | Órbita lenta de 10 s sobre o Centro Histórico de Porto Alegre (112–243 m, inclinando até o horizonte) em Chrome com GPU real: média **54,0 fps** com atmosfera / **54,7 fps** sem atmosfera (58–60 fps fora das capturas), **0 erros WebGL/shader**, estabilidade estática bit-a-bit (**0,0000% pixels alterados**, `max_abs_diff = 0` entre quadros) e prédios/horizontes sem z-fighting (`GlobeControls` ajusta `near`/`far` dinamicamente). | **PASSA** |
 
 ## Detalhamento das medições de FPS (Critério 1)
 
@@ -38,9 +38,14 @@ Medições automatizadas em Chrome real com aceleração de hardware (`playwrigh
   - Estepe da Patagônia: brilho p50 = `0,133` / p90 = `0,205`, saturação p50 = `0,053`;
   - Nuvens densas (RS / Atlântico Sul): brilho p10–p90 = `0,407–0,644`, saturação p50 = `0,044–0,057`;
   - Salar de Uyuni: brilho p50 = `0,328` / p90 = `0,604` (falso positivo esperado em salares/neve, já previsto na spec §13).
-- **Valores recomendados (enquanto a máscara operar em espaço linear):**
-  - `cloudBrightness`: **0,30** (faixa útil 0,28–0,35; confirmar visualmente no painel `GOES`);
-  - `cloudMaxSaturation`: **0,12** (faixa útil 0,10–0,12).
+- **Validação visual em 400 km sobre Chiloé e Atacama** (`out-2026-12-04-final`, frame diurno `20263341500`):
+  - `0,55 / 0,18` (padrão antigo): quase todo o manto de nuvens marinhas sobre o Pacífico desaparece (sobram só pontos brancos isolados).
+  - **`0,30 / 0,12` (calibrado — recomendado):** nuvens oceânicas e andinas preservadas com bordas naturais; deserto do Atacama e estepe da Patagônia 100% limpos (zero vazamento de solo).
+  - `0,25 / 0,10`: nuvens um pouco mais cheias, Atacama ainda limpo.
+  - `0,20 / 0,08`: começa a aparecer névoa branca falsa sobre o planalto claro do Atacama.
+- **Valores calibrados (enquanto a máscara operar em espaço linear):**
+  - `cloudBrightness`: **0,30** (faixa segura `0,25–0,30`);
+  - `cloudMaxSaturation`: **0,12** (faixa segura `0,10–0,12`).
 - **Recomendação para o Plano 2 (`GoesLayer`):** calcular a máscara em **sRGB** (ou usar saturação relativa HSV `(max - min) / max` em sRGB) para evitar distorção de gama e manter os limiares intuitivos.
 
 ## Problemas encontrados e contornos
@@ -55,12 +60,6 @@ Medições automatizadas em Chrome real com aceleração de hardware (`playwrigh
 
 ## Decisão
 
-**AGUARDANDO APROVAÇÃO DO DONO DO PROJETO (tendência forte: PASSA — manter Three.js + 3d-tiles-renderer + Takram; nenhum bloqueio que justifique recuar para CesiumJS).**
+**PASSA** → manter a pilha **Three.js + `3d-tiles-renderer` + `@takram/three-atmosphere`** e escrever o **Plano 2 (Fases 1–5 do MVP)** incorporando as correções mapeadas acima (`reconstructNormal: false`, `sunLight/skyLight: false`, máscara GOES em sRGB ou calibrada `0,30 / 0,12`, FOV adaptativo em GEO, fade suave no limbo/rodapé e alvo geodésico na superfície).
 
-Conforme a regra da Task 10, o **Plano 2 não foi iniciado** porque o Critério 4 exige inspeção visual humana em movimento.
-
-### Checklist rápido para fechar a decisão (2 min)
-
-1. **Critério 4 (jitter/z-fighting a 150 m em movimento):** abrir `http://localhost:5173/spike.html?lat=-30.03&lon=-51.23&alt=150&time=2026-12-01T15:00:00Z`, girar lentamente a câmera por 10 s e confirmar ausência de tremedeira/z-fighting.
-2. **Critério 1 + máscara de nuvem (confirmação visual):** fazer 1 descida manual em janela maximizada conferindo o menor fps no painel e testar os controles do painel `GOES` em torno de `brilho mín. nuvem = 0,30` e `saturação máx. = 0,12` num frame diurno (`?goesFile=20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg`).
-3. **Aprovar o relatório** → liberar a escrita e execução do **Plano 2 (Fases 1–5 do MVP)**.
+*(Aguardando aprovação final do dono do projeto sobre este relatório antes de iniciar o Plano 2, conforme Task 10, Step 4.)*
