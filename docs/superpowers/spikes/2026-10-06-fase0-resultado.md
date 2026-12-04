@@ -60,6 +60,4 @@ Medições automatizadas em Chrome real com aceleração de hardware (`playwrigh
 
 ## Decisão
 
-**PASSA** → manter a pilha **Three.js + `3d-tiles-renderer` + `@takram/three-atmosphere`** e escrever o **Plano 2 (Fases 1–5 do MVP)** incorporando as correções mapeadas acima (`reconstructNormal: false`, `sunLight/skyLight: false`, máscara GOES em sRGB ou calibrada `0,30 / 0,12`, FOV adaptativo em GEO, fade suave no limbo/rodapé e alvo geodésico na superfície).
-
-*(Aguardando aprovação final do dono do projeto sobre este relatório antes de iniciar o Plano 2, conforme Task 10, Step 4.)*
+**PASSA (aprovado em 2026-12-04)** → manter a pilha **Three.js + `3d-tiles-renderer` + `@takram/three-atmosphere`** e executar o [**Plano 2 (Fases 1–5 do MVP)**](../plans/2026-12-04-mvp-fases-1-5.md), incorporando as correções mapeadas acima (`reconstructNormal: false`, `sunLight/skyLight: false`, máscara GOES em sRGB ou calibrada `0,30 / 0,12`, FOV adaptativo em GEO, fade suave no limbo/rodapé e alvo geodésico na superfície).

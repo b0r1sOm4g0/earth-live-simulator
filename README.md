@@ -9,11 +9,11 @@ terrain with fictional cases. That part is not in the prototype or the MVP; see
 [After the MVP](#after-the-mvp).
 
 > [!NOTE]
-> **Status: Phase 0 (technical spike) in progress.** The code lives on the
-> [`feat/fase0-fundacao-spike`](https://github.com/b0r1sOm4g0/earth-live-simulator/tree/feat/fase0-fundacao-spike)
-> branch until the spike's pass/no-pass decision is made. `master` holds the docs.
-> The design spec and plans in [`docs/superpowers/`](docs/superpowers/) are written
-> in Portuguese. See the [roadmap](#roadmap) for what comes next.
+> **Status: Phase 0 (technical spike) passed — moving to MVP implementation.** The code
+> lives on the [`feat/fase0-fundacao-spike`](https://github.com/b0r1sOm4g0/earth-live-simulator/tree/feat/fase0-fundacao-spike)
+> branch; `master` holds the docs. The design spec, Phase 0 report and MVP plan in
+> [`docs/superpowers/`](docs/superpowers/) are written in Portuguese. See the
+> [roadmap](#roadmap) for what comes next.
 
 ## Simulator preview
 
@@ -158,26 +158,30 @@ The full plan is in the
 [design spec](docs/superpowers/specs/2026-10-06-earth-live-simulator-design.md)
 (sections 11 and 14).
 
-### Phase 0: technical spike (current)
+### Phase 0: technical spike (passed)
 
-The spike checks whether three.js + 3d-tiles-renderer + Takram can carry the whole
-descent before any MVP code is written.
+The spike checked whether three.js + 3d-tiles-renderer + Takram can carry the whole
+descent before writing MVP code.
 
 - [x] Pure, tested modules: scale bands and GSD, opacity and tilt curves, unit
       formatting, GOES-R projection checked against the GOES-R Product User Guide,
       GOES feed with fallback.
 - [x] Prototype: 3D Tiles globe, reprojected GOES shell with cloud mask, Takram
       atmosphere, debug overlay and measurement hooks.
-- [ ] Measure the pass/no-pass criteria and publish the spike report:
-  - at least 45 fps on desktop during a full descent;
-  - the GOES coastline lines up with the 3D Tiles within a few km (checked at the
-    Río de la Plata, Lagoa dos Patos and Chiloé);
-  - the atmosphere works with the 3D Tiles from 36,000 km down to 150 m;
-  - no jitter or z-fighting at 150 m.
+- [x] Measure the pass/no-pass criteria and publish the
+      [spike report](docs/superpowers/spikes/2026-10-06-fase0-resultado.md):
+  - at least 45 fps on desktop during a full descent (48–56 fps min / 58–59 mean in
+    native window on Intel Iris Xe; additional GPU reports welcome);
+  - the GOES coastline lines up with the 3D Tiles within a few km (Río de la Plata
+    6.3 km, Lagoa dos Patos 5.9 km, Chiloé 3.7 km — ~1–2 GOES pixels);
+  - the atmosphere works with the 3D Tiles from 36,000 km down to 150 m (standard
+    depth buffer + GOES overlay pass; `reconstructNormal` / `sunLight` artifact fix
+    mapped for the MVP);
+  - no jitter or z-fighting at 150 m (0.0000% static frame diff, smooth 10 s orbit).
 
-If the spike passes, an implementation plan for the MVP follows on this stack. If
-it fails on the atmosphere or on precision with no reasonable fix, the project
-falls back to CesiumJS and the spec is revised.
+Decision: **PASS** — proceeding with the
+[MVP implementation plan (Plan 2)](docs/superpowers/plans/2026-12-04-mvp-fases-1-5.md)
+on Three.js + `3d-tiles-renderer` + `@takram/three-atmosphere`.
 
 ### MVP
 
