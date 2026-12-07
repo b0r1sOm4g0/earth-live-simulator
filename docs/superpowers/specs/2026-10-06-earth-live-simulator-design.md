@@ -16,6 +16,38 @@ o sensor simulado e o estilo visual mudando naturalmente ao longo da descida.
 Referência de sensação: **Google Earth VR** — globo 3D, voo livre, prédios 3D,
 presença — mas com a imagem real do GOES-19 nas altitudes altas.
 
+### Outras referências (inspiração, pós-MVP)
+Registradas em 2026-12-05. Nada aqui muda o escopo do MVP (§3).
+
+- **[MooEarth Live](https://www.mooearth.live/)** — globo 3D (react-globe.gl + Three.js)
+  e mapa 2D (MapLibre) de tempo e riscos. A ideia a aproveitar:
+  - **Mosaico geoestacionário quase global**, usando os tiles do RAMMB/CIRA SLIDER
+    (GOES-19, Meteosat 0°, Meteosat-9 IODC e Himawari), em GeoColor e infravermelho.
+  - **Linha do tempo de −24 h até "Live"**, com play e velocidade.
+  - **Troca de produto** (Blue / Visible / Infra) e legenda da escala ("Visible Cloud
+    Reflectance — Albedo").
+  - **Página de fontes e licenças** (`/data-sources`).
+  - A imagem ao vivo só aparece no mapa 2D; o globo 3D deles é estilizado. O
+    diferencial do Earth Live Simulator continua sendo a imagem real no globo 3D.
+- **[NASA Eyes on the Earth — Visible Earth](https://eyes.nasa.gov/apps/earth/#/vital-signs/visibleEarth/visible-earth)**
+  — mosaico diário VIIRS NOAA-20 True Color (NASA GIBS, WMTS EPSG:4326, 250 m) sobre o
+  globo, com satélites em órbita e seus rastros. A ideia a aproveitar:
+  - O aviso **"Data observed on <data>"** e o botão **"Create Timelapse"**.
+  - O controle **LIVE** de velocidade do tempo.
+  - A troca de conjunto de dados numa barra inferior.
+  - O mosaico VIIRS é candidato a imagem real da faixa LEO (§4.4). Ele tem faixas sem
+    dados entre as órbitas.
+
+Fatos verificados em 2026-12-05 que servem ao futuro filtro de raios (GLM):
+- O JPG `GOES19/GLM/FD/EXTENT3` da NOAA STAR já vem composto: fundo infravermelho,
+  fronteiras, logo e legenda. Não serve como camada sobreposta sem recorte.
+- O SLIDER publica `cira_glm_l2_group_energy` como PNG RGBA transparente, na mesma
+  grade fixa do full disk (678 px por tile no zoom 0). Ele também publica
+  `mtg_lightning_imager` (raios do Meteosat MTG).
+- O SLIDER **não envia CORS**, então precisa de um proxy (o MooEarth usa
+  `/api/weather/satellite/cira`). A licença do SLIDER não está publicada; os dados
+  Meteosat seguem a política da EUMETSAT.
+
 ### Propósito (acordado)
 - Combinação de **experiência visual** ("uau" de descer da órbita) e **jogo**
   (missões em zonas curadas, pós-MVP).
