@@ -26,18 +26,21 @@
     :root {
       --bg: #0d1117; --panel: #161b22; --line: #30363d;
       --text: #e6edf3; --muted: #9da7b3; --faint: #7d8590; --accent: #3fa9ff;
+      --ok: #3fb950; --next: #d29922; --idea: #a371f7;
     }
     * { box-sizing: border-box; }
-    html { background: var(--bg); }
+    html { background: var(--bg); scroll-behavior: smooth; }
     body {
       margin: 0; color: var(--text); background: var(--bg);
       font-family: "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6; -webkit-font-smoothing: antialiased;
       border-left: 8px solid var(--accent); min-height: 100vh;
     }
-    main { max-width: 880px; margin: 0 auto; padding: 72px 24px 48px; }
+    main { max-width: 960px; margin: 0 auto; padding: 72px 24px 48px; }
     a { color: var(--accent); }
+    strong { color: #fff; }
 
+    /* hero */
     .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
     .logo {
       width: 168px; height: 168px; border-radius: 50%;
@@ -45,11 +48,11 @@
     }
     h1 { margin: 8px 0 0; font-size: clamp(40px, 7vw, 72px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; }
     .tagline { margin: 0; font-size: clamp(20px, 3vw, 28px); color: var(--muted); line-height: 1.35; }
-    .status {
+    .pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
       border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: var(--muted);
     }
-    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3fb950; }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
     .btn {
       display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px;
@@ -59,24 +62,70 @@
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #04121f; }
     .btn svg { width: 20px; height: 20px; fill: currentColor; }
     .btn:hover { filter: brightness(1.1); }
+    .lead { font-size: 19px; max-width: 780px; margin: 40px 0 0; }
 
-    section { margin-top: 64px; }
-    .lead { font-size: 19px; color: var(--text); max-width: 760px; }
-    .lead strong { color: #fff; }
+    /* sections */
+    section { margin-top: 80px; }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 8px; }
+    h3 { font-size: 20px; letter-spacing: -0.01em; margin: 0 0 6px; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+    .intro { color: var(--muted); max-width: 780px; margin: 0 0 24px; }
+    p { margin: 0 0 12px; }
+
+    video, figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #000; }
     figure { margin: 0; }
-    figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #000; }
     figcaption { margin-top: 10px; font-size: 14px; color: var(--faint); }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
-    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } main { padding-top: 48px; } }
-    h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 8px; }
-    .next { color: var(--muted); max-width: 760px; margin: 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    .card p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    th { color: var(--faint); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+    td:first-child { font-weight: 700; color: var(--accent); font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; }
+    .table-wrap { overflow-x: auto; }
+
+    /* roadmap */
+    .phase { position: relative; padding: 0 0 36px 32px; border-left: 2px solid var(--line); margin-left: 7px; }
+    .phase:last-child { padding-bottom: 0; }
+    .phase::before {
+      content: ""; position: absolute; left: -9px; top: 4px; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--dot, var(--line));
+    }
+    .phase.done { --dot: var(--ok); } .phase.now { --dot: var(--next); } .phase.later { --dot: var(--idea); }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+           padding: 2px 8px; border-radius: 6px; margin-left: 8px; vertical-align: 3px; }
+    .done .tag { background: rgba(63,185,80,.15); color: var(--ok); }
+    .now .tag { background: rgba(210,153,34,.15); color: var(--next); }
+    .later .tag { background: rgba(163,113,247,.15); color: var(--idea); }
+    .phase ul, .phase ol { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+    .phase li { margin: 6px 0; }
+    .phase li strong { color: var(--text); }
+    .note { margin-top: 12px; padding: 12px 14px; border-left: 3px solid var(--idea); background: rgba(163,113,247,.08);
+            border-radius: 0 8px 8px 0; color: var(--muted); font-size: 15px; }
+
+    .help { columns: 2; column-gap: 32px; padding-left: 20px; color: var(--muted); }
+    .help li { margin: 0 0 10px; break-inside: avoid; }
+    .help li strong { color: var(--text); }
 
     footer {
-      max-width: 880px; margin: 0 auto; padding: 32px 24px 56px;
+      max-width: 960px; margin: 0 auto; padding: 32px 24px 56px;
       border-top: 1px solid var(--line); font-size: 14px; color: var(--faint);
     }
     footer p { margin: 4px 0; }
     footer a { color: var(--muted); }
+
+    @media (max-width: 720px) {
+      main { padding-top: 48px; }
+      .grid2, .cards { grid-template-columns: 1fr; }
+      .help { columns: 1; }
+      section { margin-top: 64px; }
+      table { font-size: 13px; }
+      th, td { padding: 8px 6px; }
+      th { font-size: 11px; letter-spacing: .03em; }
+    }
   </style>
 </head>
 <body>
@@ -86,33 +135,38 @@
            alt="Earth seen by the GOES-19 satellite at dusk over the Americas">
       <h1>Earth Live Simulator</h1>
       <p class="tagline">From geostationary orbit to drone altitude in one descent.</p>
-      <span class="status">Phase 0 (technical spike) passed · moving to the MVP</span>
+      <span class="pill">Phase 0 (technical spike) passed · building the MVP</span>
       <div class="actions">
         <a class="btn primary" href="https://github.com/b0r1sOm4g0/earth-live-simulator">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
           View on GitHub
         </a>
-        <a class="btn" href="https://github.com/b0r1sOm4g0/earth-live-simulator#from-orbit-to-southern-brazil">
-          Watch the 27-second descent
-        </a>
+        <a class="btn" href="#roadmap">See what's next</a>
       </div>
-    </header>
-
-    <section>
       <p class="lead">
         A browser simulator that starts you in geostationary orbit (~35,786&nbsp;km), seeing Earth
         the way the <strong>GOES-19</strong> satellite sees it right now, and takes you down in one
         continuous descent to drone altitude (~150&nbsp;m) over Google Photorealistic 3D Tiles.
       </p>
-    </section>
+    </header>
 
-    <section>
-      <figure>
-        <img src="media/goes-zoom.gif" width="640" height="360" loading="lazy"
-             alt="The camera zooms from a full view of Earth toward the Caribbean">
-        <figcaption>Orbital zoom in the Phase 0 prototype, using the bundled GOES-19 GeoColor frame.</figcaption>
-      </figure>
-      <div class="grid">
+    <section id="preview">
+      <p class="kicker">Preview</p>
+      <h2>From orbit to southern Brazil</h2>
+      <p class="intro">
+        A 27-second descent in the Phase 0 prototype: from 35,786&nbsp;km to about 150&nbsp;m above the
+        terrain at <strong>29.5603°&nbsp;S, 50.2516°&nbsp;W</strong>. The destination stays centered as the
+        view transitions from GOES-19 GeoColor imagery to Google Photorealistic 3D Tiles, and the
+        camera slows and tilts on the final approach.
+        <a href="https://earth.google.com/web/@-29.5603079,-50.25160048,150.48082895a,29525.98906708d,35y,29.81957799h,53.16633768t,-0r/data=CgRCAggBQgIIAA">See the destination in Google Earth</a>.
+      </p>
+      <video controls autoplay muted loop playsinline preload="metadata" width="960" height="540"
+             poster="media/descent-poster.jpg"
+             aria-label="Continuous descent from geostationary orbit to 150 meters over southern Brazil">
+        <source src="media/descent.mp4" type="video/mp4">
+        <a href="media/descent.mp4">Download the descent video (MP4)</a>
+      </video>
+      <div class="grid2">
         <figure>
           <img src="media/goes-orbit.webp" width="1280" height="720" loading="lazy"
                alt="Earth's full disk with the Americas visible, rendered in the simulator">
@@ -126,18 +180,124 @@
       </div>
     </section>
 
-    <section>
-      <h2>What comes next</h2>
-      <p class="next">
-        Longer term, the descent becomes the way into an investigation game set on real terrain
-        with fictional cases. See the roadmap in the
-        <a href="https://github.com/b0r1sOm4g0/earth-live-simulator#roadmap">README</a>.
+    <section id="how">
+      <p class="kicker">How it works</p>
+      <h2>Altitude drives everything</h2>
+      <p class="intro">
+        A single altitude value decides layer opacity, the simulated platform and sensor, camera tilt,
+        and what the HUD shows. Nothing depends on a map "zoom level".
       </p>
+      <div class="cards">
+        <div class="card">
+          <h3>GOES-19, live</h3>
+          <p>The latest Full Disk GeoColor frame (5424&nbsp;×&nbsp;5424&nbsp;px, ~2&nbsp;km per pixel) from the NOAA STAR CDN,
+             reprojected onto a shell 12&nbsp;km above the ground with the GOES-R fixed-grid projection.
+             A cloud mask keeps the clouds as the ground fades out.</p>
+        </div>
+        <div class="card">
+          <h3>Photorealistic surface</h3>
+          <p>Google Photorealistic 3D Tiles streamed by <code>3d-tiles-renderer</code>, with zoom to cursor,
+             grab to pan and damping.</p>
+        </div>
+        <div class="card">
+          <h3>Real atmosphere</h3>
+          <p>Physically based sky, planet limb and aerial perspective from <code>@takram/three-atmosphere</code>,
+             with the sun placed at the time of the GOES frame.</p>
+        </div>
+        <div class="card">
+          <h3>Simulated sensors</h3>
+          <p>As you descend, the platform changes. The HUD shows the ground sample distance of that
+             simulated sensor (altitude × IFOV), not the real resolution of the tiles.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Band</th><th>Altitude</th><th>Simulated platform</th><th>Sensor</th></tr></thead>
+          <tbody>
+            <tr><td>GEO</td><td>36,000 → 1,000 km</td><td>GOES-19 ABI</td><td>GeoColor</td></tr>
+            <tr><td>LEO</td><td>1,000 → 50 km</td><td>LEO satellite (Sentinel-2 class)</td><td>RGB</td></tr>
+            <tr><td>HALE</td><td>50 → 5 km</td><td>RQ-4 Global Hawk</td><td>RGB</td></tr>
+            <tr><td>DRONE</td><td>5 km → 200 m</td><td>DJI Matrice 4TD</td><td>RGB</td></tr>
+            <tr><td>HOVER</td><td>below 200 m</td><td>DJI Matrice 4TD</td><td>RGB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <p class="kicker">Roadmap</p>
+      <h2>Where this is going</h2>
+      <p class="intro">
+        The descent is the foundation. The goal is to turn it into a way to explore and investigate real places.
+        The full plan lives in the
+        <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/docs/superpowers/specs/2026-10-06-earth-live-simulator-design.md">design spec</a>
+        (in Portuguese).
+      </p>
+
+      <div class="phase done">
+        <h3>Phase 0: technical spike <span class="tag">Passed</span></h3>
+        <p class="intro" style="margin:0">Checked whether three.js + 3d-tiles-renderer + Takram can carry the whole descent before writing MVP code.</p>
+        <ul>
+          <li><strong>48–56&nbsp;fps</strong> minimum during a full descent on an Intel Iris Xe (target: 45).</li>
+          <li>GOES coastline lines up with the 3D Tiles within <strong>~1–2 GOES pixels</strong> (3.7–6.3&nbsp;km).</li>
+          <li>Atmosphere works from 36,000&nbsp;km down to 150&nbsp;m, with no jitter or z-fighting at the bottom.</li>
+        </ul>
+      </div>
+
+      <div class="phase now">
+        <h3>MVP <span class="tag">Next</span></h3>
+        <ol>
+          <li><strong>Altitude, camera and surface:</strong> continuous logarithmic zoom, automatic tilt, safe minimum height, and a Home button back to orbit.</li>
+          <li><strong>Live GOES layer:</strong> refreshed every 10 minutes with a crossfade, and a warning when the frame is more than 1 hour old.</li>
+          <li><strong>Sensor lens:</strong> a look per band, from satellite grain at GEO to drone-camera vignette and noise near the ground.</li>
+          <li><strong>HUD:</strong> logarithmic altimeter and telemetry (altitude, GSD, platform, sensor, lat/lon, heading, tilt, GOES timestamp).</li>
+          <li><strong>First drone zone:</strong> Porto Alegre's historic center and Guaíba waterfront, with a fictional drone base, patrol routes and low-poly vehicles.</li>
+        </ol>
+      </div>
+
+      <div class="phase later">
+        <h3>After the MVP <span class="tag">Ideas</span></h3>
+        <ul>
+          <li><strong>Investigation game (concept):</strong> a fictional case set in real geography. Players switch between
+              simulated sensors on the map and cross-check what they see and hear to solve it. The rule is
+              <strong>real terrain, fictional people</strong>: imagery, maps and buildings are real; people, vehicles,
+              devices, conversations and cases are generated by the game.</li>
+          <li><strong>Live exploration with open sources (to evaluate):</strong> a curated map of camera, microphone and radio
+              streams that their owners publish on purpose, plus open-source intelligence (OSINT) layers fed by public
+              data and APIs, for example through marketplaces like Apify and RapidAPI. Each source is embedded only where
+              its terms allow it.</li>
+          <li>Thermal sensor mode, VR through WebXR, volumetric clouds, real day and night at low altitude, and more zones.</li>
+        </ul>
+        <p class="note">
+          A device that happens to be reachable on the internet is not a public stream. Streams can show people, so live
+          exploration has to respect privacy law such as Brazil's LGPD: no recording, storing or identifying people.
+          Real streams stay out of the investigation game.
+        </p>
+      </div>
+    </section>
+
+    <section id="help">
+      <p class="kicker">Get involved</p>
+      <h2>Where you can help now</h2>
+      <p class="intro">
+        The project is early and the design can still change, so please
+        <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/issues">open an issue</a>
+        before starting anything bigger than a small fix.
+      </p>
+      <ul class="help">
+        <li><strong>Run the spike on your hardware</strong> and report the lowest fps you saw during a full descent, with your GPU, browser and OS.</li>
+        <li><strong>Check GOES alignment:</strong> compare the GOES coastline with the 3D Tiles and report the offset in km.</li>
+        <li><strong>Tune the cloud mask</strong> so it keeps clouds and drops snow, sand and other bright ground.</li>
+        <li><strong>Translate the docs:</strong> English versions of the spec and plans are welcome.</li>
+        <li><strong>Add tests</strong> for edge cases in the pure modules (unit boundaries, out-of-range altitudes, points off the GOES disk).</li>
+      </ul>
     </section>
   </main>
 
   <footer>
-    <p>Logo and imagery: GOES-19 ABI GeoColor, NOAA/NESDIS/STAR (public domain).</p>
+    <p>Logo and GOES imagery: GOES-19 ABI GeoColor, NOAA/NESDIS/STAR (public domain).</p>
+    <p>Surface in the video: Google Photorealistic 3D Tiles, used under the
+       <a href="https://cloud.google.com/maps-platform/terms">Google Maps Platform terms</a>; attribution is shown in the video.</p>
     <p>Code licensed under <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/LICENSE">AGPL-3.0</a>
        · Made by <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a></p>
   </footer>
