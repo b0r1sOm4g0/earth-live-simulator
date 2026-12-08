@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth Live Simulator</title>
+  <meta name="description" content="Continuous descent simulator from GOES-19 geostationary orbit down to drone altitude">
+  <link rel="canonical" href="https://earth.jonashm.com/en/">
+  <link rel="alternate" hreflang="pt-BR" href="https://earth.jonashm.com/pt/">
+  <link rel="alternate" hreflang="en" href="https://earth.jonashm.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://earth.jonashm.com/">
+  <link rel="icon" type="image/png" sizes="256x256" href="../logo-256.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1117">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Earth Live Simulator">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:title" content="Earth Live Simulator">
+  <meta property="og:description" content="Continuous descent simulator from GOES-19 geostationary orbit down to drone altitude">
+  <meta property="og:url" content="https://earth.jonashm.com/en/">
+  <meta property="og:image" content="https://earth.jonashm.com/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Earth Live Simulator: from geostationary orbit to drone altitude in one descent">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <main>
+    <nav class="topbar" aria-label="Language">
+      <div class="lang-switch">
+        <a href="../pt/" data-set-lang="pt" hreflang="pt-BR" lang="pt-BR">PT-BR</a>
+        <span class="active" aria-current="page">EN</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img class="logo" src="../logo-512.png" width="168" height="168"
+           alt="Earth seen by the GOES-19 satellite at dusk over the Americas">
+      <h1>Earth Live Simulator</h1>
+      <p class="tagline">From geostationary orbit to drone altitude in one descent.</p>
+      <span class="pill">Phase 0 (technical spike) passed · building the MVP</span>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/b0r1sOm4g0/earth-live-simulator">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          View on GitHub
+        </a>
+        <a class="btn" href="#roadmap">See what's next</a>
+      </div>
+      <p class="lead">
+        A browser simulator that starts you in geostationary orbit (~35,786&nbsp;km), seeing Earth
+        the way the <strong>GOES-19</strong> satellite sees it right now, and takes you down in one
+        continuous descent to drone altitude (~150&nbsp;m) over Google Photorealistic 3D Tiles.
+      </p>
+    </header>
+
+    <section id="preview">
+      <p class="kicker">Preview</p>
+      <h2>From orbit to southern Brazil</h2>
+      <p class="intro">
+        A 27-second descent in the Phase 0 prototype: from 35,786&nbsp;km to about 150&nbsp;m above the
+        terrain at <strong>29.5603°&nbsp;S, 50.2516°&nbsp;W</strong>. The destination stays centered as the
+        view transitions from GOES-19 GeoColor imagery to Google Photorealistic 3D Tiles, and the
+        camera slows and tilts on the final approach.
+        <a href="https://earth.google.com/web/@-29.5603079,-50.25160048,150.48082895a,29525.98906708d,35y,29.81957799h,53.16633768t,-0r/data=CgRCAggBQgIIAA">See the destination in Google Earth</a>.
+      </p>
+      <video controls autoplay muted loop playsinline preload="metadata" width="960" height="540"
+             poster="../media/descent-poster.jpg"
+             aria-label="Continuous descent from geostationary orbit to 150 meters over southern Brazil">
+        <source src="../media/descent.mp4" type="video/mp4">
+        <a href="../media/descent.mp4">Download the descent video (MP4)</a>
+      </video>
+      <div class="grid2">
+        <figure>
+          <img src="../media/goes-orbit.webp" width="1280" height="720" loading="lazy"
+               alt="Earth's full disk with the Americas visible, rendered in the simulator">
+          <figcaption>Earth from 12,500 km</figcaption>
+        </figure>
+        <figure>
+          <img src="../media/goes-caribbean.webp" width="1280" height="720" loading="lazy"
+               alt="Close-up of the Caribbean, Central America, and northern South America">
+          <figcaption>Caribbean from 3,000 km</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how">
+      <p class="kicker">How it works</p>
+      <h2>Altitude drives everything</h2>
+      <p class="intro">
+        A single altitude value decides layer opacity, the simulated platform and sensor, camera tilt,
+        and what the HUD shows. Nothing depends on a map "zoom level".
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>GOES-19, live</h3>
+          <p>The latest Full Disk GeoColor frame (5424&nbsp;×&nbsp;5424&nbsp;px, ~2&nbsp;km per pixel) from the NOAA STAR CDN,
+             reprojected onto a shell 12&nbsp;km above the ground with the GOES-R fixed-grid projection.
+             A cloud mask keeps the clouds as the ground fades out.</p>
+        </div>
+        <div class="card">
+          <h3>Photorealistic surface</h3>
+          <p>Google Photorealistic 3D Tiles streamed by <code>3d-tiles-renderer</code>, with zoom to cursor,
+             grab to pan and damping.</p>
+        </div>
+        <div class="card">
+          <h3>Real atmosphere</h3>
+          <p>Physically based sky, planet limb and aerial perspective from <code>@takram/three-atmosphere</code>,
+             with the sun placed at the time of the GOES frame.</p>
+        </div>
+        <div class="card">
+          <h3>Simulated sensors</h3>
+          <p>As you descend, the platform changes. The HUD shows the ground sample distance of that
+             simulated sensor (altitude × IFOV), not the real resolution of the tiles.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Band</th><th>Altitude</th><th>Simulated platform</th><th>Sensor</th></tr></thead>
+          <tbody>
+            <tr><td>GEO</td><td>36,000 → 1,000 km</td><td>GOES-19 ABI</td><td>GeoColor</td></tr>
+            <tr><td>LEO</td><td>1,000 → 50 km</td><td>LEO satellite (Sentinel-2 class)</td><td>RGB</td></tr>
+            <tr><td>HALE</td><td>50 → 5 km</td><td>RQ-4 Global Hawk</td><td>RGB</td></tr>
+            <tr><td>DRONE</td><td>5 km → 200 m</td><td>DJI Matrice 4TD</td><td>RGB</td></tr>
+            <tr><td>HOVER</td><td>below 200 m</td><td>DJI Matrice 4TD</td><td>RGB</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <p class="kicker">Roadmap</p>
+      <h2>Where this is going</h2>
+      <p class="intro">
+        The descent is the foundation. The goal is to turn it into a way to explore and investigate real places.
+        The full plan lives in the
+        <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/docs/superpowers/specs/2026-10-06-earth-live-simulator-design.md">design spec</a>
+        (in Portuguese).
+      </p>
+
+      <div class="phase done">
+        <h3>Phase 0: technical spike <span class="tag">Passed</span></h3>
+        <p class="intro" style="margin:0">Checked whether three.js + 3d-tiles-renderer + Takram can carry the whole descent before writing MVP code.</p>
+        <ul>
+          <li><strong>48–56&nbsp;fps</strong> minimum during a full descent on an Intel Iris Xe (target: 45).</li>
+          <li>GOES coastline lines up with the 3D Tiles within <strong>~1–2 GOES pixels</strong> (3.7–6.3&nbsp;km).</li>
+          <li>Atmosphere works from 36,000&nbsp;km down to 150&nbsp;m, with no jitter or z-fighting at the bottom.</li>
+        </ul>
+      </div>
+
+      <div class="phase now">
+        <h3>MVP <span class="tag">Next</span></h3>
+        <ol>
+          <li><strong>Altitude, camera and surface:</strong> continuous logarithmic zoom, automatic tilt, safe minimum height, and a Home button back to orbit.</li>
+          <li><strong>Live GOES layer:</strong> refreshed every 10 minutes with a crossfade, and a warning when the frame is more than 1 hour old.</li>
+          <li><strong>Sensor lens:</strong> a look per band, from satellite grain at GEO to drone-camera vignette and noise near the ground.</li>
+          <li><strong>HUD:</strong> logarithmic altimeter and telemetry (altitude, GSD, platform, sensor, lat/lon, heading, tilt, GOES timestamp).</li>
+          <li><strong>First drone zone:</strong> Porto Alegre's historic center and Guaíba waterfront, with a fictional drone base, patrol routes and low-poly vehicles.</li>
+        </ol>
+      </div>
+
+      <div class="phase later">
+        <h3>After the MVP <span class="tag">Ideas</span></h3>
+        <ul>
+          <li><strong>Investigation game (concept):</strong> a fictional case set in real geography. Players switch between
+              simulated sensors on the map and cross-check what they see and hear to solve it. The rule is
+              <strong>real terrain, fictional people</strong>: imagery, maps and buildings are real; people, vehicles,
+              devices, conversations and cases are generated by the game.</li>
+          <li><strong>Live exploration with open sources (to evaluate):</strong> a curated map of camera, microphone and radio
+              streams that their owners publish on purpose, plus open-source intelligence (OSINT) layers fed by public
+              data and APIs, for example through marketplaces like Apify and RapidAPI. Each source is embedded only where
+              its terms allow it.</li>
+          <li>Thermal sensor mode, VR through WebXR, volumetric clouds, real day and night at low altitude, and more zones.</li>
+        </ul>
+        <p class="note">
+          A device that happens to be reachable on the internet is not a public stream. Streams can show people, so live
+          exploration has to respect privacy law such as Brazil's LGPD: no recording, storing or identifying people.
+          Real streams stay out of the investigation game.
+        </p>
+      </div>
+    </section>
+
+    <section id="help">
+      <p class="kicker">Get involved</p>
+      <h2>Where you can help now</h2>
+      <p class="intro">
+        The project is early and the design can still change, so please
+        <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/issues">open an issue</a>
+        before starting anything bigger than a small fix.
+      </p>
+      <ul class="help">
+        <li><strong>Run the spike on your hardware</strong> and report the lowest fps you saw during a full descent, with your GPU, browser and OS.</li>
+        <li><strong>Check GOES alignment:</strong> compare the GOES coastline with the 3D Tiles and report the offset in km.</li>
+        <li><strong>Tune the cloud mask</strong> so it keeps clouds and drops snow, sand and other bright ground.</li>
+        <li><strong>Translate the docs:</strong> English versions of the spec and plans are welcome.</li>
+        <li><strong>Add tests</strong> for edge cases in the pure modules (unit boundaries, out-of-range altitudes, points off the GOES disk).</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Logo and GOES imagery: GOES-19 ABI GeoColor, NOAA/NESDIS/STAR (public domain).</p>
+    <p>Surface in the video: Google Photorealistic 3D Tiles, used under the
+       <a href="https://cloud.google.com/maps-platform/terms">Google Maps Platform terms</a>; attribution is shown in the video.</p>
+    <p>Code licensed under <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/LICENSE">AGPL-3.0</a>
+       · Made by <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-set-lang]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        try { localStorage.setItem('lang', el.getAttribute('data-set-lang')); } catch (e) {}
+        if (window.location.search || window.location.hash) {
+          el.setAttribute('href', el.getAttribute('href').split('?')[0].split('#')[0] + window.location.search + window.location.hash);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
