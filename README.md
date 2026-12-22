@@ -9,11 +9,11 @@ terrain with fictional cases. That part is not in the prototype or the MVP; see
 [After the MVP](#after-the-mvp).
 
 > [!NOTE]
-> **Status: Phase 0 (technical spike) in progress.** The code lives on the
-> [`feat/fase0-fundacao-spike`](https://github.com/b0r1sOm4g0/earth-live-simulator/tree/feat/fase0-fundacao-spike)
-> branch until the spike's pass/no-pass decision is made. `master` holds the docs.
-> The design spec and plans in [`docs/superpowers/`](docs/superpowers/) are written
-> in Portuguese. See the [roadmap](#roadmap) for what comes next.
+> **Status: Phase 0 (technical spike) passed — moving to MVP implementation.** What
+> runs today is the Phase 0 prototype (`spike.html`); the MVP app is not built yet.
+> The design spec, Phase 0 report and MVP plan in
+> [`docs/superpowers/`](docs/superpowers/) are written in Portuguese. See the
+> [roadmap](#roadmap) for what comes next.
 
 ## Simulator preview
 
@@ -85,7 +85,6 @@ Requires Node.js 22.12+ or 24+ and a browser with WebGL 2.
 ```bash
 git clone https://github.com/b0r1sOm4g0/earth-live-simulator.git
 cd earth-live-simulator
-git switch feat/fase0-fundacao-spike   # the code lives here during Phase 0
 npm install
 cp .env.example .env.local             # then fill in the key (see below)
 npm run dev                            # open http://localhost:5173/spike.html
@@ -128,6 +127,7 @@ measurements and reproducible screenshots:
 | `?goes=off` / `?goes=full` | Hides the GOES layer / forces the GOES ground fully opaque. |
 | `?time=<ISO 8601>` | Sun time for the atmosphere (default: the GOES frame time). |
 | `?goesFile=<file>` | Pins one frame from the NOAA CDN, e.g. `20263341500_GOES19-ABI-FD-GEOCOLOR-5424x5424.jpg`. |
+| `?rec=9x16` | Vertical recording mode: hides the telemetry overlay and the GOES panel, and moves the attribution inside the Reels/TikTok/Shorts safe area. Use with a 432×768 viewport at device scale 2.5 (1080×1920 px). |
 
 Example: `http://localhost:5173/spike.html?lat=-30.03&lon=-51.23&alt=150&atm=0`.
 
@@ -136,8 +136,6 @@ read-only `window.__spike` object: `altitude()`, `latLon()`, `fps()`, `goesReady
 and `tilesLoadProgress()`.
 
 ### Project layout
-
-On the `feat/fase0-fundacao-spike` branch:
 
 ```text
 src/
@@ -157,26 +155,30 @@ The full plan is in the
 [design spec](docs/superpowers/specs/2026-10-06-earth-live-simulator-design.md)
 (sections 11 and 14).
 
-### Phase 0: technical spike (current)
+### Phase 0: technical spike (passed)
 
-The spike checks whether three.js + 3d-tiles-renderer + Takram can carry the whole
-descent before any MVP code is written.
+The spike checked whether three.js + 3d-tiles-renderer + Takram can carry the whole
+descent before writing MVP code.
 
 - [x] Pure, tested modules: scale bands and GSD, opacity and tilt curves, unit
       formatting, GOES-R projection checked against the GOES-R Product User Guide,
       GOES feed with fallback.
 - [x] Prototype: 3D Tiles globe, reprojected GOES shell with cloud mask, Takram
       atmosphere, debug overlay and measurement hooks.
-- [ ] Measure the pass/no-pass criteria and publish the spike report:
-  - at least 45 fps on desktop during a full descent;
-  - the GOES coastline lines up with the 3D Tiles within a few km (checked at the
-    Río de la Plata, Lagoa dos Patos and Chiloé);
-  - the atmosphere works with the 3D Tiles from 36,000 km down to 150 m;
-  - no jitter or z-fighting at 150 m.
+- [x] Measure the pass/no-pass criteria and publish the
+      [spike report](docs/superpowers/spikes/2026-10-06-fase0-resultado.md):
+  - at least 45 fps on desktop during a full descent (48–56 fps min / 58–59 mean in
+    native window on Intel Iris Xe; additional GPU reports welcome);
+  - the GOES coastline lines up with the 3D Tiles within a few km (Río de la Plata
+    6.3 km, Lagoa dos Patos 5.9 km, Chiloé 3.7 km — ~1–2 GOES pixels);
+  - the atmosphere works with the 3D Tiles from 36,000 km down to 150 m (standard
+    depth buffer + GOES overlay pass; `reconstructNormal` / `sunLight` artifact fix
+    mapped for the MVP);
+  - no jitter or z-fighting at 150 m (0.0000% static frame diff, smooth 10 s orbit).
 
-If the spike passes, an implementation plan for the MVP follows on this stack. If
-it fails on the atmosphere or on precision with no reasonable fix, the project
-falls back to CesiumJS and the spec is revised.
+Decision: **PASS** — proceeding with the
+[MVP implementation plan (Plan 2)](docs/superpowers/plans/2026-12-04-mvp-fases-1-5.md)
+on Three.js + `3d-tiles-renderer` + `@takram/three-atmosphere`.
 
 ### MVP
 
@@ -221,10 +223,11 @@ questions and ideas.
 
 ### Where you can help now
 
-- **Run the spike on your hardware.** Phase 0 needs fps numbers from different GPUs
-  and browsers. Open an issue with your GPU (from `chrome://gpu` or
-  `about:support`), browser, OS, window resolution, and the lowest fps you saw during
-  a full descent, with and without `?atm=0`.
+- **Run the spike on your hardware.** Phase 0 was measured on a single integrated GPU
+  (Intel Iris Xe), so fps numbers from other GPUs and browsers are welcome. Open an
+  issue with your GPU (from `chrome://gpu` or `about:support`), browser, OS, window
+  resolution, and the lowest fps you saw during a full descent, with and without
+  `?atm=0`.
 - **Check GOES alignment.** Pin a daytime frame with `?goesFile=`, compare the GOES
   coastline with the 3D Tiles, and report the offset in km and where you measured it.
 - **Tune the cloud mask.** Use the GOES panel to find brightness and saturation
@@ -236,13 +239,11 @@ questions and ideas.
 
 ### Workflow
 
-1. Fork the repository and create a branch:
-   - code changes: from `feat/fase0-fundacao-spike` (until it is merged into `master`);
-   - documentation only: from `master`.
+1. Fork the repository and create a branch from `master`.
 2. Keep each pull request small and about one thing.
 3. Run `npm test` and `npm run typecheck` before you push.
-4. Open the pull request against the branch you started from. Say what changed and
-   how you tested it. For visual changes, attach a screenshot or a short clip.
+4. Open the pull request against `master`. Say what changed and how you tested it.
+   For visual changes, attach a screenshot or a short clip.
 
 ### Conventions
 

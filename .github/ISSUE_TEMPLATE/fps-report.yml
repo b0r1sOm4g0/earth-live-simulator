@@ -6,9 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Phase 0 needs at least 45 fps on desktop during a full descent (35,786 km → 150 m). Reports from different GPUs and browsers decide whether the stack stays.
+        The target is at least 45 fps on desktop during a full descent (35,786 km → 150 m). Phase 0 passed on an Intel Iris Xe; reports from other GPUs and browsers show where the MVP needs performance work.
 
-        Setup is in the README (branch `feat/fase0-fundacao-spike`). Running it needs your own Map Tiles API key in a Google Cloud project with billing enabled; restrict the key and set a budget alert.
+        Setup is in the README. Running it needs your own Map Tiles API key in a Google Cloud project with billing enabled; restrict the key and set a budget alert.
 
         **Never paste API keys, `.env.local` contents or screenshots of the Google Cloud console.**
   - type: input
