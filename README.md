@@ -9,9 +9,9 @@ terrain with fictional cases. That part is not in the prototype or the MVP; see
 [After the MVP](#after-the-mvp).
 
 > [!NOTE]
-> **Status: Phase 0 (technical spike) passed — moving to MVP implementation.** The code
-> lives on the [`feat/fase0-fundacao-spike`](https://github.com/b0r1sOm4g0/earth-live-simulator/tree/feat/fase0-fundacao-spike)
-> branch; `master` holds the docs. The design spec, Phase 0 report and MVP plan in
+> **Status: Phase 0 (technical spike) passed — moving to MVP implementation.** What
+> runs today is the Phase 0 prototype (`spike.html`); the MVP app is not built yet.
+> The design spec, Phase 0 report and MVP plan in
 > [`docs/superpowers/`](docs/superpowers/) are written in Portuguese. See the
 > [roadmap](#roadmap) for what comes next.
 
@@ -85,7 +85,6 @@ Requires Node.js 22.12+ or 24+ and a browser with WebGL 2.
 ```bash
 git clone https://github.com/b0r1sOm4g0/earth-live-simulator.git
 cd earth-live-simulator
-git switch feat/fase0-fundacao-spike   # the code lives here during Phase 0
 npm install
 cp .env.example .env.local             # then fill in the key (see below)
 npm run dev                            # open http://localhost:5173/spike.html
@@ -137,8 +136,6 @@ read-only `window.__spike` object: `altitude()`, `latLon()`, `fps()`, `goesReady
 and `tilesLoadProgress()`.
 
 ### Project layout
-
-On the `feat/fase0-fundacao-spike` branch:
 
 ```text
 src/
@@ -226,10 +223,11 @@ questions and ideas.
 
 ### Where you can help now
 
-- **Run the spike on your hardware.** Phase 0 needs fps numbers from different GPUs
-  and browsers. Open an issue with your GPU (from `chrome://gpu` or
-  `about:support`), browser, OS, window resolution, and the lowest fps you saw during
-  a full descent, with and without `?atm=0`.
+- **Run the spike on your hardware.** Phase 0 was measured on a single integrated GPU
+  (Intel Iris Xe), so fps numbers from other GPUs and browsers are welcome. Open an
+  issue with your GPU (from `chrome://gpu` or `about:support`), browser, OS, window
+  resolution, and the lowest fps you saw during a full descent, with and without
+  `?atm=0`.
 - **Check GOES alignment.** Pin a daytime frame with `?goesFile=`, compare the GOES
   coastline with the 3D Tiles, and report the offset in km and where you measured it.
 - **Tune the cloud mask.** Use the GOES panel to find brightness and saturation
@@ -241,13 +239,11 @@ questions and ideas.
 
 ### Workflow
 
-1. Fork the repository and create a branch:
-   - code changes: from `feat/fase0-fundacao-spike` (until it is merged into `master`);
-   - documentation only: from `master`.
+1. Fork the repository and create a branch from `master`.
 2. Keep each pull request small and about one thing.
 3. Run `npm test` and `npm run typecheck` before you push.
-4. Open the pull request against the branch you started from. Say what changed and
-   how you tested it. For visual changes, attach a screenshot or a short clip.
+4. Open the pull request against `master`. Say what changed and how you tested it.
+   For visual changes, attach a screenshot or a short clip.
 
 ### Conventions
 
