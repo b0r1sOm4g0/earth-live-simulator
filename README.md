@@ -8,6 +8,8 @@ Longer term, the descent becomes the way into an investigation game set on real
 terrain with fictional cases. That part is not in the prototype or the MVP; see
 [After the MVP](#after-the-mvp).
 
+⭐ **Like the idea? [Star this repo](https://github.com/b0r1sOm4g0/earth-live-simulator)**: it's free and helps more people find the project.
+
 > [!NOTE]
 > **Status: Phase 0 (technical spike) passed — moving to MVP implementation.** What
 > runs today is the Phase 0 prototype (`spike.html`); the MVP app is not built yet.
