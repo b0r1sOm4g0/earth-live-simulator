@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Earth Live Simulator</title>
-  <meta name="description" content="Simulador de descenso continuo desde la órbita geoestacionaria del GOES-19 hasta la altitud de un dron">
+  <title>Earth Live Simulator: de la órbita a la altitud de un dron en el navegador</title>
+  <meta name="description" content="Simulador open source en three.js: baja desde la órbita geoestacionaria, con la imagen más reciente del GOES-19, hasta 150 m del suelo sobre Google 3D Tiles.">
   <link rel="canonical" href="https://earth.jonashm.com/es/">
   <link rel="alternate" hreflang="pt-BR" href="https://earth.jonashm.com/pt/">
   <link rel="alternate" hreflang="en" href="https://earth.jonashm.com/en/">
@@ -20,14 +20,119 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="Earth Live Simulator">
-  <meta property="og:description" content="Simulador de descenso continuo desde la órbita geoestacionaria del GOES-19 hasta la altitud de un dron">
+  <meta property="og:title" content="Earth Live Simulator: de la órbita a la altitud de un dron en el navegador">
+  <meta property="og:description" content="Simulador open source en three.js: baja desde la órbita geoestacionaria, con la imagen más reciente del GOES-19, hasta 150 m del suelo sobre Google 3D Tiles.">
   <meta property="og:url" content="https://earth.jonashm.com/es/">
   <meta property="og:image" content="https://earth.jonashm.com/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="Earth Live Simulator: de la órbita geoestacionaria a la altitud de un dron en un solo descenso">
   <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="robots" content="max-image-preview:large">
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": [
+    "WebPage",
+    "FAQPage"
+   ],
+   "@id": "https://earth.jonashm.com/es/#webpage",
+   "url": "https://earth.jonashm.com/es/",
+   "name": "Earth Live Simulator: de la órbita a la altitud de un dron en el navegador",
+   "description": "Simulador open source en three.js: baja desde la órbita geoestacionaria, con la imagen más reciente del GOES-19, hasta 150 m del suelo sobre Google 3D Tiles.",
+   "inLanguage": "es",
+   "dateModified": "2026-12-29",
+   "about": {
+    "@id": "https://earth.jonashm.com/#software"
+   },
+   "author": {
+    "@id": "https://jonashm.com/#person"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Ya se puede usar Earth Live Simulator?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Puedes ejecutar el prototipo de la Fase 0 en tu computadora clonando el repositorio. Todavía no hay una versión en línea para abrir directamente, y la app del MVP no se ha construido."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué necesito para ejecutarlo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Node.js 22.12+ o 24+, un navegador con WebGL 2 y una clave de la Map Tiles API de Google, creada en un proyecto con facturación activada. Restringe la clave y crea una alerta de presupuesto antes de usarla. Los pasos están en el README."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿La imagen de la Tierra es en vivo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Desde arriba, casi: el simulador usa el cuadro más reciente del GOES-19 publicado por la NOAA. Cerca del suelo, no. Por debajo de 30 km solo se ven los Google Photorealistic 3D Tiles, que son imágenes ya captadas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Necesito una tarjeta gráfica dedicada?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "En la prueba de la Fase 0 no hizo falta: una Intel Iris Xe integrada mantuvo un mínimo de 48 a 56 fps en un descenso completo. Es la única GPU medida hasta ahora, así que los reportes de otras ayudan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Con qué está hecho y puedo usar el código?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "TypeScript, Vite, three.js, 3d-tiles-renderer y @takram/three-atmosphere. El código es AGPL-3.0: puedes usarlo y modificarlo, pero quien ofrezca una versión modificada por la red debe publicar su código."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://earth.jonashm.com/#software",
+   "name": "Earth Live Simulator",
+   "description": "Simulador open source en three.js: baja desde la órbita geoestacionaria, con la imagen más reciente del GOES-19, hasta 150 m del suelo sobre Google 3D Tiles.",
+   "url": "https://earth.jonashm.com/es/",
+   "codeRepository": "https://github.com/b0r1sOm4g0/earth-live-simulator",
+   "license": "https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/LICENSE",
+   "image": "https://earth.jonashm.com/social-preview.png",
+   "isAccessibleForFree": true,
+   "author": {
+    "@id": "https://jonashm.com/#person"
+   },
+   "programmingLanguage": "TypeScript",
+   "runtimePlatform": "Node.js 22.12+ / WebGL 2"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jonashm.com/#person",
+   "name": "Jonas Melo",
+   "url": "https://jonashm.com",
+   "sameAs": [
+    "https://github.com/b0r1sOm4g0"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "@id": "https://earth.jonashm.com/es/#video",
+   "name": "Descenso continuo desde la órbita geoestacionaria hasta 150 metros sobre el sur de Brasil",
+   "description": "Un descenso de 27 segundos en el prototipo de la Fase 0: de 35.786 km hasta unos 150 m sobre el terreno en 29,5603° S, 50,2516° O. El destino se mantiene centrado mientras la vista pasa de la imagen GeoColor del GOES-19 a los Google Photorealistic 3D Tiles, y la cámara frena y se inclina en la aproximación final.",
+   "thumbnailUrl": "https://earth.jonashm.com/media/descent-poster.jpg",
+   "contentUrl": "https://earth.jonashm.com/media/descent.mp4",
+   "uploadDate": "2026-12-07T04:33:00-03:00",
+   "duration": "PT27S",
+   "inLanguage": "es"
+  }
+ ]
+}
+  </script>
 
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -55,7 +160,7 @@
         <a class="btn" href="#roadmap">Ver lo que viene</a>
       </div>
       <p class="lead">
-        Un simulador en el navegador que empieza en la órbita geoestacionaria (~35.786&nbsp;km), con la Tierra
+        Earth Live Simulator es un simulador open source en el navegador que empieza en la órbita geoestacionaria (~35.786&nbsp;km), con la Tierra
         tal como la ve ahora el satélite <strong>GOES-19</strong>, y te lleva en un descenso continuo hasta la
         altitud de un dron (~150&nbsp;m) sobre los Google Photorealistic 3D Tiles.
       </p>
@@ -187,6 +292,16 @@
       </div>
     </section>
 
+    <section id="faq">
+      <p class="kicker">Dudas</p>
+      <h2>Preguntas frecuentes</h2>
+      <details class="faq" open><summary><h3>¿Ya se puede usar Earth Live Simulator?</h3></summary><p>Puedes ejecutar el prototipo de la Fase 0 en tu computadora clonando el repositorio. Todavía no hay una versión en línea para abrir directamente, y la app del MVP no se ha construido.</p></details>
+      <details class="faq"><summary><h3>¿Qué necesito para ejecutarlo?</h3></summary><p>Node.js 22.12+ o 24+, un navegador con WebGL 2 y una clave de la Map Tiles API de Google, creada en un proyecto con facturación activada. Restringe la clave y crea una alerta de presupuesto antes de usarla. Los pasos están en el <a href="https://github.com/b0r1sOm4g0/earth-live-simulator#getting-started">README</a>.</p></details>
+      <details class="faq"><summary><h3>¿La imagen de la Tierra es en vivo?</h3></summary><p>Desde arriba, casi: el simulador usa el cuadro más reciente del GOES-19 publicado por la NOAA. Cerca del suelo, no. Por debajo de 30 km solo se ven los Google Photorealistic 3D Tiles, que son imágenes ya captadas.</p></details>
+      <details class="faq"><summary><h3>¿Necesito una tarjeta gráfica dedicada?</h3></summary><p>En la prueba de la Fase 0 no hizo falta: una Intel Iris Xe integrada mantuvo un mínimo de 48 a 56 fps en un descenso completo. Es la única GPU medida hasta ahora, así que los reportes de otras ayudan.</p></details>
+      <details class="faq"><summary><h3>¿Con qué está hecho y puedo usar el código?</h3></summary><p>TypeScript, Vite, three.js, 3d-tiles-renderer y @takram/three-atmosphere. El código es AGPL-3.0: puedes usarlo y modificarlo, pero quien ofrezca una versión modificada por la red debe publicar su código.</p></details>
+    </section>
+
     <section id="help">
       <p class="kicker">Participa</p>
       <h2>Dónde puedes ayudar ahora</h2>
@@ -210,7 +325,8 @@
     <p>Superficie en el video: Google Photorealistic 3D Tiles, usados bajo los
        <a href="https://cloud.google.com/maps-platform/terms">términos de Google Maps Platform</a>; la atribución aparece en el video.</p>
     <p>Código bajo licencia <a href="https://github.com/b0r1sOm4g0/earth-live-simulator/blob/master/LICENSE">AGPL-3.0</a>
-       · Hecho por <a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a></p>
+       · Hecho por <a href="https://jonashm.com/es">Jonas Melo</a> (<a href="https://github.com/b0r1sOm4g0">b0r1sOm4g0</a>)</p>
+    <p>Otros proyectos: <a href="https://adsparo-mcp.jonashm.com/es/">Adsparo MCP</a> · <a href="https://focus-todo-mcp.jonashm.com/es/">Focus To-Do MCP</a> · <a href="https://skill-carousel-video.jonashm.com/es/">Skill Carousel Video</a> · <a href="https://skill-security-auditor.jonashm.com/es/">Skill Security Auditor</a></p>
   </footer>
 
   <script>

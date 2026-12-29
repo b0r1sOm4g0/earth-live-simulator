@@ -1,0 +1,24 @@
+# Earth Live Simulator
+
+> Open-source (AGPL-3.0) browser simulator of a continuous descent from geostationary orbit (~35,786 km), using the latest GOES-19 GeoColor frame from NOAA, down to drone altitude (~150 m) over Google Photorealistic 3D Tiles. Made by Jonas Melo.
+
+- Status: the Phase 0 prototype passed and runs locally. There is no hosted version yet and the MVP app is not built.
+- Requires Node.js 22.12+ or 24+, a browser with WebGL 2 and a Google Map Tiles API key from a project with billing enabled.
+- Measured at a minimum of 48-56 fps during a full descent on an integrated Intel Iris Xe, the only GPU measured so far.
+- Only the GOES-19 layer uses recent satellite frames; below 30 km the view is Google Photorealistic 3D Tiles, which are not live.
+- Stack: TypeScript, Vite, three.js, 3d-tiles-renderer, @takram/three-atmosphere.
+
+## Pages
+
+- [English](https://earth.jonashm.com/en/)
+- [Português](https://earth.jonashm.com/pt/)
+- [Español](https://earth.jonashm.com/es/)
+
+## Source
+
+- [GitHub repository](https://github.com/b0r1sOm4g0/earth-live-simulator)
+- [README](https://raw.githubusercontent.com/b0r1sOm4g0/earth-live-simulator/master/README.md)
+
+## Author
+
+- [Jonas Melo](https://jonashm.com/en)
